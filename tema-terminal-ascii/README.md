@@ -29,13 +29,15 @@ submódulo com `zip -r -0` **sem extensão**, empacota o `.mtz` com
 
 ## Instalar
 
+O pacote pronto fica em `release/tema_terminal_ascii.mtz`. O passo a passo
+completo para baixar e instalar (só pelo celular, por cabo, ADB, Termux etc.)
+está no [README da raiz do repositório](../README.md).
+
+Para atualizar o arquivo em `release/` depois de mudar o tema:
+
 ```bash
-adb push dist/tema_terminal_ascii.mtz /sdcard/Download/
-adb push dist/tema_terminal_ascii.mtz /sdcard/MIUI/theme/
+./build_mtz.sh && cp dist/tema_terminal_ascii.mtz release/
 ```
-Depois: app **Temas → Perfil → Importar**. Também é possível chamar o Theme
-Manager direto (atividade interna, pode ser bloqueada em algumas builds):
-`adb shell am start -n com.android.thememanager/.ApplyThemeForScreenshot --es theme_file_path /sdcard/Download/tema_terminal_ascii.mtz --es api_called_from com.android.thememanager`
 
 ## Estrutura
 
