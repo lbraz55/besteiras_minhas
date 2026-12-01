@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  com.android.systemui :: Terminal ASCII
+  Paleta: fundo #000000 | texto #FFFFFF | ok #00FF88 | alerta #FF2A1A | info #8EFED4
+  Nomes que nao existirem na build do seu HyperOS/MIUI sao ignorados pelo
+  sistema (theme_values so sobrescreve recursos ja existentes), entao a lista
+  cobre as variacoes comuns entre MIUI 12, 13, 14 e HyperOS 1/2.
+-->
+<MIUI_Theme_Values>
+    <!-- Barra de status: texto e icones -->
+    <color name="status_bar_textColor">#ffffffff</color>
+    <color name="status_bar_textColor_darkmode">#ff000000</color>
+    <color name="status_bar_clock_color">#ff00ff88</color>
+    <color name="status_bar_icon_text_color_dark_mode_cts">#ff000000</color>
+    <color name="status_bar_icon_text_color_light_mode_cts">#ffffffff</color>
+    <color name="status_bar_text_color">#ffffffff</color>
+    <color name="status_bar_icon_color">#ffffffff</color>
+    <color name="light_mode_icon_color_single_tone">#ffffffff</color>
+    <color name="dark_mode_icon_color_single_tone">#ff000000</color>
+    <color name="light_mode_icon_color_dual_tone_background">#4dffffff</color>
+    <color name="light_mode_icon_color_dual_tone_fill">#ffffffff</color>
+    <color name="dark_mode_icon_color_dual_tone_background">#3d000000</color>
+    <color name="dark_mode_icon_color_dual_tone_fill">#ff000000</color>
+    <color name="status_bar_background">#ff000000</color>
+    <color name="system_bar_background_semi_transparent">#ff000000</color>
+
+    <!-- Indicadores: rede, Wi-Fi, sinal, bateria -->
+    <color name="status_bar_network_speed_color">#ff8efed4</color>
+    <color name="network_speed_text_color">#ff8efed4</color>
+    <color name="wifi_signal_color">#ffffffff</color>
+    <color name="mobile_signal_color">#ffffffff</color>
+    <color name="mobile_type_color">#ff8efed4</color>
+    <color name="batterychargingcolor">#ff00ff88</color>
+    <color name="battery_charging_color">#ff00ff88</color>
+    <color name="battery_icon_charging_color">#ff00ff88</color>
+    <color name="battery_icon_power_save_color">#ff8efed4</color>
+    <color name="battery_low_color">#ffff2a1a</color>
+    <color name="battery_icon_low_color">#ffff2a1a</color>
+    <color name="batterymeter_frame_color">#66ffffff</color>
+    <color name="batterymeter_bolt_color">#ff000000</color>
+    <color name="batterymeter_charge_color">#ff00ff88</color>
+    <color name="battery_percentage_text_color">#ffffffff</color>
+
+    <!-- Central de notificacoes -->
+    <color name="notification_panel_background">#ff000000</color>
+    <color name="notification_material_background_color">#ff0a0a0a</color>
+    <color name="notification_material_background_dimmed_color">#ff0a0a0a</color>
+    <color name="notification_legacy_background_color">#ff0a0a0a</color>
+    <color name="notification_shade_background_color">#f2000000</color>
+    <color name="notification_title_text_color">#ffffffff</color>
+    <color name="notification_content_text_color">#ffa0a0a0</color>
+    <color name="notification_primary_text_color">#ffffffff</color>
+    <color name="notification_secondary_text_color">#ffa0a0a0</color>
+    <color name="notification_time_text_color">#ff8efed4</color>
+    <color name="notification_divider_color">#ff333333</color>
+    <color name="notification_header_text_color">#ff8efed4</color>
+    <color name="notification_clear_all_text_color">#ffff2a1a</color>
+    <color name="notification_guts_bg_color">#ff0a0a0a</color>
+
+    <!-- Painel de controle / Quick Settings -->
+    <color name="qs_background_color">#ff000000</color>
+    <color name="qs_tile_background_color">#ff0a0a0a</color>
+    <color name="qs_tile_enabled_background_color">#ff00ff88</color>
+    <color name="qs_tile_disabled_background_color">#ff1a1a1a</color>
+    <color name="qs_tile_icon_enabled_color">#ff000000</color>
+    <color name="qs_tile_icon_disabled_color">#ffa0a0a0</color>
+    <color name="qs_tile_label_color">#ffffffff</color>
+    <color name="qs_tile_label_secondary_color">#ffa0a0a0</color>
+    <color name="qs_tile_divider">#ff333333</color>
+    <color name="qs_detail_background">#ff0a0a0a</color>
+    <color name="qs_brightness_slider_color">#ff00ff88</color>
+    <color name="qs_brightness_slider_background">#ff1a1a1a</color>
+    <color name="qs_header_clock_color">#ff00ff88</color>
+    <color name="qs_header_date_color">#ffa0a0a0</color>
+    <color name="qs_carrier_text_color">#ff8efed4</color>
+    <color name="qs_footer_text_color">#ffa0a0a0</color>
+    <color name="control_center_background">#ff000000</color>
+    <color name="control_center_tile_bg">#ff0a0a0a</color>
+    <color name="control_center_tile_bg_enabled">#ff00ff88</color>
+    <color name="control_center_tile_icon_color">#ffffffff</color>
+    <color name="control_center_tile_icon_color_enabled">#ff000000</color>
+    <color name="control_center_tile_label_color">#ffffffff</color>
+
+    <!-- Toasts / heads-up / volume -->
+    <color name="heads_up_background">#ff0a0a0a</color>
+    <color name="volume_dialog_background_color">#ff0a0a0a</color>
+    <color name="volume_dialog_slider_color">#ff00ff88</color>
+    <color name="keyguard_text_color">#ffffffff</color>
+    <color name="keyguard_indication_text_color">#ff8efed4</color>
+
+    <!-- Geometria: cantos retos nos paineis (estetica de terminal) -->
+    <dimen name="notification_corner_radius">0dp</dimen>
+    <dimen name="notification_row_corner_radius">0dp</dimen>
+    <dimen name="qs_tile_corner_radius">2dp</dimen>
+    <dimen name="control_center_tile_corner_radius">2dp</dimen>
+    <dimen name="notification_shade_corner_radius">0dp</dimen>
+
+    <!-- Relogio da barra em 24h com segundos estilo prompt, quando suportado -->
+    <bool name="status_bar_show_seconds">true</bool>
+</MIUI_Theme_Values>

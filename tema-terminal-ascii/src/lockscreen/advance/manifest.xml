@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Terminal ASCII :: lockscreen MAML (MIUI 12+ / HyperOS)
+  - Matriz ASCII: 44 linhas x 38 colunas. Cada linha e UM unico elemento Text
+    que exibe uma janela deslizante de uma string pseudoaleatoria fixa,
+    entao o custo por quadro e de 44 textos (leve, sem bitmaps grandes).
+  - Cores: 6 "slots" de paleta recalculados a cada ~0.9s e atribuidos por
+    linha (linha r usa o slot r%6), gerando ondas multicoloridas suaves.
+  - frameRate 24 + clock de passo 120ms: animacao fluida sem custo alto.
+-->
+<Lockscreen version="2" frameRate="24" screenWidth="1080" displayDesktop="false">
+
+    <!-- ===== Relogios de animacao ===== -->
+    <Var name="tick" expression="int(#time_sys / 120)"/>
+    <Var name="slow" expression="int(#time_sys / 900)"/>
+    <Var name="blink" expression="int(#time_sys / 500) % 2"/>
+    <Var name="scan_y" expression="(#time_sys / 4) % 2600 - 100"/>
+
+    <!-- ===== Fonte de caracteres da matriz (480 chars, sem aspas/escapes) ===== -->
+    <Var name="ascii" type="string" const="true" expression="'_?▄:^~■A=;░:*/▀D▓:6[░/4)▀▓-//□*▓1-.7{FA+█▀.{.#C@4░!_^24|▒_3█1░CC6%C]□^+0_=[^E@2@■▒*D_B!!!B▓3□(▄□~{1!(?▒■-□@^▒##4▄83A+5C]?#3@9[-.▄2[%□93░{-;4D-▓█▒.#▄DC8}/_[@#AE▄=/_C_|A▄}_▀░+21?.C▒[*?+/-E*]~;░;9_$□F;▄5{▀0=5$(!.;82)~;C░]7▓F*3(▄D-?=$~6██9)~▓▒2▒@(%199{5▒■_({□■1BCAFE▒2▄░]{▄/█*+1▀[-░6A5▄0*░▓CA█C65A@▒/^.F3[E█|=@{}□C444▒▓8:$~;10█F3?@7▒/$!@%9▀0|*(:2▓+0.353:[_|/}B0(█BC4[C5@░!A|E.5E)B[1[!?*6▄░+%3▄(:+1:~~=▀D6?1▀3/▀!/2/0▒2█_[■{5+.!_]@)D5{~█:□:2996E_|A8C▓#;}=4:_DA.}$?5█$}#9■6D9▄▀A92▓03F-7*'"/>
+    <Var name="batbars" type="string" const="true" expression="'██████████░░░░░░░░░░'"/>
+    <Var name="batbar" type="string" expression="substr(@batbars, 10 - int(#battery_level / 10), 10)"/>
+
+    <!-- ===== Paleta: 6 slots rotativos (R,G,B) ===== -->
+    <Var name="sR0" expression="ifelse(eq((#slow + 0) % 6, 0), 255, ifelse(eq((#slow + 0) % 6, 1), 142, ifelse(eq((#slow + 0) % 6, 2), 64, ifelse(eq((#slow + 0) % 6, 3), 255, ifelse(eq((#slow + 0) % 6, 4), 116, 0)))))"/>
+    <Var name="sG0" expression="ifelse(eq((#slow + 0) % 6, 0), 42, ifelse(eq((#slow + 0) % 6, 1), 254, ifelse(eq((#slow + 0) % 6, 2), 80, ifelse(eq((#slow + 0) % 6, 3), 232, ifelse(eq((#slow + 0) % 6, 4), 70, 255)))))"/>
+    <Var name="sB0" expression="ifelse(eq((#slow + 0) % 6, 0), 26, ifelse(eq((#slow + 0) % 6, 1), 212, ifelse(eq((#slow + 0) % 6, 2), 140, ifelse(eq((#slow + 0) % 6, 3), 240, ifelse(eq((#slow + 0) % 6, 4), 143, 136)))))"/>
+    <Var name="sR1" expression="ifelse(eq((#slow + 1) % 6, 0), 255, ifelse(eq((#slow + 1) % 6, 1), 142, ifelse(eq((#slow + 1) % 6, 2), 64, ifelse(eq((#slow + 1) % 6, 3), 255, ifelse(eq((#slow + 1) % 6, 4), 116, 0)))))"/>
+    <Var name="sG1" expression="ifelse(eq((#slow + 1) % 6, 0), 42, ifelse(eq((#slow + 1) % 6, 1), 254, ifelse(eq((#slow + 1) % 6, 2), 80, ifelse(eq((#slow + 1) % 6, 3), 232, ifelse(eq((#slow + 1) % 6, 4), 70, 255)))))"/>
+    <Var name="sB1" expression="ifelse(eq((#slow + 1) % 6, 0), 26, ifelse(eq((#slow + 1) % 6, 1), 212, ifelse(eq((#slow + 1) % 6, 2), 140, ifelse(eq((#slow + 1) % 6, 3), 240, ifelse(eq((#slow + 1) % 6, 4), 143, 136)))))"/>
+    <Var name="sR2" expression="ifelse(eq((#slow + 2) % 6, 0), 255, ifelse(eq((#slow + 2) % 6, 1), 142, ifelse(eq((#slow + 2) % 6, 2), 64, ifelse(eq((#slow + 2) % 6, 3), 255, ifelse(eq((#slow + 2) % 6, 4), 116, 0)))))"/>
+    <Var name="sG2" expression="ifelse(eq((#slow + 2) % 6, 0), 42, ifelse(eq((#slow + 2) % 6, 1), 254, ifelse(eq((#slow + 2) % 6, 2), 80, ifelse(eq((#slow + 2) % 6, 3), 232, ifelse(eq((#slow + 2) % 6, 4), 70, 255)))))"/>
+    <Var name="sB2" expression="ifelse(eq((#slow + 2) % 6, 0), 26, ifelse(eq((#slow + 2) % 6, 1), 212, ifelse(eq((#slow + 2) % 6, 2), 140, ifelse(eq((#slow + 2) % 6, 3), 240, ifelse(eq((#slow + 2) % 6, 4), 143, 136)))))"/>
+    <Var name="sR3" expression="ifelse(eq((#slow + 3) % 6, 0), 255, ifelse(eq((#slow + 3) % 6, 1), 142, ifelse(eq((#slow + 3) % 6, 2), 64, ifelse(eq((#slow + 3) % 6, 3), 255, ifelse(eq((#slow + 3) % 6, 4), 116, 0)))))"/>
+    <Var name="sG3" expression="ifelse(eq((#slow + 3) % 6, 0), 42, ifelse(eq((#slow + 3) % 6, 1), 254, ifelse(eq((#slow + 3) % 6, 2), 80, ifelse(eq((#slow + 3) % 6, 3), 232, ifelse(eq((#slow + 3) % 6, 4), 70, 255)))))"/>
+    <Var name="sB3" expression="ifelse(eq((#slow + 3) % 6, 0), 26, ifelse(eq((#slow + 3) % 6, 1), 212, ifelse(eq((#slow + 3) % 6, 2), 140, ifelse(eq((#slow + 3) % 6, 3), 240, ifelse(eq((#slow + 3) % 6, 4), 143, 136)))))"/>
+    <Var name="sR4" expression="ifelse(eq((#slow + 4) % 6, 0), 255, ifelse(eq((#slow + 4) % 6, 1), 142, ifelse(eq((#slow + 4) % 6, 2), 64, ifelse(eq((#slow + 4) % 6, 3), 255, ifelse(eq((#slow + 4) % 6, 4), 116, 0)))))"/>
+    <Var name="sG4" expression="ifelse(eq((#slow + 4) % 6, 0), 42, ifelse(eq((#slow + 4) % 6, 1), 254, ifelse(eq((#slow + 4) % 6, 2), 80, ifelse(eq((#slow + 4) % 6, 3), 232, ifelse(eq((#slow + 4) % 6, 4), 70, 255)))))"/>
+    <Var name="sB4" expression="ifelse(eq((#slow + 4) % 6, 0), 26, ifelse(eq((#slow + 4) % 6, 1), 212, ifelse(eq((#slow + 4) % 6, 2), 140, ifelse(eq((#slow + 4) % 6, 3), 240, ifelse(eq((#slow + 4) % 6, 4), 143, 136)))))"/>
+    <Var name="sR5" expression="ifelse(eq((#slow + 5) % 6, 0), 255, ifelse(eq((#slow + 5) % 6, 1), 142, ifelse(eq((#slow + 5) % 6, 2), 64, ifelse(eq((#slow + 5) % 6, 3), 255, ifelse(eq((#slow + 5) % 6, 4), 116, 0)))))"/>
+    <Var name="sG5" expression="ifelse(eq((#slow + 5) % 6, 0), 42, ifelse(eq((#slow + 5) % 6, 1), 254, ifelse(eq((#slow + 5) % 6, 2), 80, ifelse(eq((#slow + 5) % 6, 3), 232, ifelse(eq((#slow + 5) % 6, 4), 70, 255)))))"/>
+    <Var name="sB5" expression="ifelse(eq((#slow + 5) % 6, 0), 26, ifelse(eq((#slow + 5) % 6, 1), 212, ifelse(eq((#slow + 5) % 6, 2), 140, ifelse(eq((#slow + 5) % 6, 3), 240, ifelse(eq((#slow + 5) % 6, 4), 143, 136)))))"/>
+
+    <!-- ===== Fundo AMOLED ===== -->
+    <Rectangle x="0" y="0" w="1080" h="#screen_height" fillColor="#FF000000"/>
+
+    <!-- ===== Matriz ASCII multicolor ===== -->
+    <Group name="matrix" x="12" y="0">
+        <Text x="0" y="0" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 0) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 0)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="55" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 53) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 1)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="110" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 106) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 2)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="165" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 159) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 3)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="220" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 212) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 4)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="275" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 265) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 5)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="330" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 318) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 6)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="385" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 371) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 7)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="440" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 424) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 8)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="495" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 35) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 9)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="550" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 88) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 10)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="605" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 141) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 11)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="660" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 194) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 12)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="715" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 247) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 13)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="770" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 300) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 14)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="825" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 353) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 15)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="880" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 406) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 16)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="935" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 17) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 17)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="990" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 70) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 18)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="1045" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 123) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 19)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="1100" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 176) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 20)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="1155" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 229) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 21)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="1210" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 282) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 22)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="1265" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 335) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 23)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="1320" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 388) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 24)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="1375" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 441) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 25)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="1430" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 52) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 26)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="1485" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 105) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 27)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="1540" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 158) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 28)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="1595" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 211) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 29)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="1650" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 264) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 30)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="1705" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 317) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 31)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="1760" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 370) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 32)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="1815" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 423) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 33)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="1870" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 34) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 34)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="1925" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 87) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 35)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="1980" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 140) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 36)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="2035" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 193) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 780 + 37)), #sR1, #sG1, #sB1)"/>
+        <Text x="0" y="2090" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 246) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 870 + 38)), #sR2, #sG2, #sB2)"/>
+        <Text x="0" y="2145" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 4 + 299) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 960 + 39)), #sR3, #sG3, #sB3)"/>
+        <Text x="0" y="2200" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 1 + 352) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1050 + 40)), #sR4, #sG4, #sB4)"/>
+        <Text x="0" y="2255" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 3 + 405) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 1140 + 41)), #sR5, #sG5, #sB5)"/>
+        <Text x="0" y="2310" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 5 + 16) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 600 + 42)), #sR0, #sG0, #sB0)"/>
+        <Text x="0" y="2365" size="46" fontFamily="monospace" textExp="substr(@ascii, (#tick * 2 + 69) % 442, 38)" color="argb(int(120 + 70 * sin(#time_sys / 690 + 43)), #sR1, #sG1, #sB1)"/>
+    </Group>
+
+    <!-- Feixe de varredura (scanline) descendo pela tela -->
+    <Rectangle x="0" y="#scan_y" w="1080" h="6" fillColor="#5500FF88"/>
+    <Rectangle x="0" y="#scan_y - 40" w="1080" h="40" fillColor="#1100FF88"/>
+    <!-- Textura CRT gerada localmente (tools/gen_lockscreen_assets.py) -->
+    <Image x="0" y="0" src="scanlines.png"/>
+
+    <!-- ===== Painel do terminal (relogio/data/bateria) ===== -->
+    <Rectangle x="60" y="560" w="960" h="760" fillColor="#E6000000" strokeColor="#FF333333" weight="2"/>
+    <Rectangle x="60" y="560" w="960" h="56" fillColor="#FF0A0A0A"/>
+    <Rectangle x="84" y="580" w="16" h="16" fillColor="#FFFF2A1A"/>
+    <Rectangle x="112" y="580" w="16" h="16" fillColor="#FFFFE8F0"/>
+    <Rectangle x="140" y="580" w="16" h="16" fillColor="#FF00FF88"/>
+    <Text x="540" y="574" align="center" size="30" fontFamily="monospace" color="#FFA0A0A0" text="tty1 :: hyperos"/>
+
+    <Text x="96" y="650" size="36" fontFamily="monospace" color="#FF8EFED4" text="root@hyperos:~$ date +%H:%M"/>
+    <DateTime x="540" y="700" align="center" size="230" bold="true" fontFamily="monospace" color="#FFFFFFFF" format="HH:mm"/>
+    <DateTime x="540" y="960" align="center" size="44" fontFamily="monospace" color="#FFA0A0A0" format="EEE yyyy-MM-dd"/>
+
+    <Text x="96" y="1050" size="36" fontFamily="monospace" color="#FF8EFED4" text="root@hyperos:~$ acpi -b"/>
+    <Text x="96" y="1104" size="40" fontFamily="monospace" format="[%s] %d%%" paras="@batbar, #battery_level"
+          color="argb(255, ifelse(lt(#battery_level, 20), 255, 0), ifelse(lt(#battery_level, 20), 42, 255), ifelse(lt(#battery_level, 20), 26, 136))"/>
+    <Text x="984" y="1104" align="right" size="40" fontFamily="monospace" color="#FF00FF88" text="[CHG]" visibility="eq(#battery_state, 1)"/>
+    <Text x="984" y="1104" align="right" size="40" fontFamily="monospace" color="#FFFF2A1A" text="[LOW]" visibility="eq(#battery_state, 2)"/>
+    <Text x="984" y="1104" align="right" size="40" fontFamily="monospace" color="#FF8EFED4" text="[FULL]" visibility="eq(#battery_state, 3)"/>
+
+    <Text x="96" y="1184" size="34" fontFamily="monospace" color="#FFA0A0A0" format="sms:%d  calls:%d" paras="#sms_unread_count, #call_missed_count"/>
+    <Text x="96" y="1240" size="36" fontFamily="monospace" color="#FF00FF88" text="root@hyperos:~$"/>
+    <Rectangle x="430" y="1244" w="22" h="40" fillColor="#FF00FF88" alpha="ifelse(eq(#blink, 0), 255, 0)"/>
+
+    <!-- ===== Dica de desbloqueio ===== -->
+    <Text x="540" y="2160" align="center" size="36" fontFamily="monospace" color="#FFFFFFFF" text="&gt; swipe up to login"/>
+    <Text x="540" y="2214" align="center" size="36" fontFamily="monospace" color="#FF8EFED4" text="_" alpha="ifelse(eq(#blink, 0), 255, 0)"/>
+
+    <!-- ===== Desbloqueio por arraste para cima ===== -->
+    <Unlocker name="unlocker" alwaysShow="true" bounceInitSpeed="2000" bounceAcceleration="3000">
+        <StartPoint x="0" y="1400" w="1080" h="1000"/>
+        <EndPoint x="0" y="-2400" w="1080" h="2400">
+            <Path x="0" y="1400" tolerance="2000">
+                <Position x="0" y="0"/>
+                <Position x="0" y="-1800"/>
+            </Path>
+        </EndPoint>
+    </Unlocker>
+</Lockscreen>

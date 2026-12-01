@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Transformacao aplicada pelo IconCustomizer do MIUI/HyperOS aos icones de
+  apps que NAO tem PNG proprio neste pacote.
+
+  Pipeline do sistema para esses apps:
+    icon_background.png  (quadrado #0A0A0A, cantos retos)
+    + icone original do app, remapeado pelos pontos abaixo
+      (canvas 192x192 -> quadrado interno 40..152, ou seja, escala 0.583)
+    - icon_mask.png      (pixels opacos da mascara sao recortados: a moldura
+                          externa de 6px e cortada, garantindo borda reta)
+    + icon_pattern.png   (veu escuro semitransparente que dessatura/escurece
+                          as cores do icone original rumo ao monocromatico)
+    + icon_border.png    (borda de 3px #FFFFFF + cursor cinza, cantos retos)
+
+  Os 4 pontos formam um mapeamento afim (sem rotacao/perspectiva), entao o
+  icone de terceiros nunca fica arredondado nem deformado.
+-->
+<IconTransform>
+    <PointsMapping>
+        <Point fromX="0" fromY="0" toX="40" toY="40"/>
+        <Point fromX="192" fromY="0" toX="152" toY="40"/>
+        <Point fromX="0" fromY="192" toX="40" toY="152"/>
+        <Point fromX="192" fromY="192" toX="152" toY="152"/>
+    </PointsMapping>
+</IconTransform>

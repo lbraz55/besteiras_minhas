@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+    <title>Terminal ASCII</title>
+    <designer>terminal_ascii</designer>
+    <author>terminal_ascii</author>
+    <version>1.0.0</version>
+    <platform>2</platform>
+    <description>Tema AMOLED estilo terminal/CLI: icones quadrados monocromaticos, barra de status de alto contraste e tela de bloqueio com matriz ASCII multicolor animada. Gerado 100% offline.</description>
+    <defaults>0</defaults>
+    <hasWallpaper>true</hasWallpaper>
+    <hasLockWallpaper>true</hasLockWallpaper>
+    <tags>dark,amoled,terminal,ascii,monochrome,square</tags>
+</theme>
