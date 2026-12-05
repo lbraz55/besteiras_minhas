@@ -5,7 +5,7 @@ Guia **independente e não oficial** de exploração e acompanhamento de progres
 
 > Sem vínculo com a Rockstar Games ou a Take-Two Interactive.
 
-## Estado atual: Fases 1 a 6 concluídas
+## Estado atual: Fases 1 a 8 concluídas (MVP)
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
@@ -15,8 +15,8 @@ Guia **independente e não oficial** de exploração e acompanhamento de progres
 | 4 | Base cartográfica e mapa interativo | ✅ pronta |
 | 5 | Marcadores, filtros e pesquisa | ✅ pronta |
 | 6 | Progresso, Dashboard e estatísticas | ✅ pronta |
-| 7 | IndexedDB, backup e PWA | ⏳ próxima |
-| 8 | Offline, acessibilidade, testes e publicação | — |
+| 7 | IndexedDB, backup e PWA | ✅ pronta |
+| 8 | Offline, acessibilidade, testes e publicação | ✅ pronta (publicar depende de você: veja abaixo) |
 
 As páginas ainda sem conteúdo mostram um aviso **"Em construção"** com a fase em que o conteúdo chega.
 Nada é simulado como se já existisse.
@@ -52,6 +52,8 @@ Rode todos **dentro da pasta `gta6-map`**:
 | `npm run lint` | Procura problemas comuns no código (oxlint) |
 | `npm run build` | Gera a versão final otimizada na pasta `dist/` |
 | `npm run preview` | Abre a versão final gerada pelo `build` |
+| `npm run test:e2e` | Testes de ponta a ponta num navegador real (build + acessibilidade + offline) |
+| `npm run icons` | Gera de novo os ícones PNG a partir de `public/icons/favicon.svg` |
 
 ## O que já funciona (Fases 2 e 3)
 
@@ -90,6 +92,35 @@ Como editar o catálogo (o "painel administrativo" desta fase): veja [`docs/CATA
   na ordem, avisos, opcionais e favoritas), últimas concluídas e progresso por categoria.
 - **Estatísticas**: relatório de pendências com recomendações, tabelas por capítulo, categoria e região, e
   histórico das 30 alterações mais recentes.
+
+## O que já funciona (Fases 7 e 8)
+
+- **Backup**: em Configurações → Backup, "Exportar" baixa um arquivo `.json` com todo o seu progresso, anotações,
+  favoritos, capítulos, pontos e posições. "Importar" confere o arquivo, mostra um resumo e **só substitui os dados
+  depois da sua confirmação**. Se algo falhar no meio, nada muda.
+- **Instalável (PWA)**: tem manifest e ícones próprios. No Chrome/Edge/Android aparece o botão "Instalar"; no
+  iPhone, use Compartilhar → "Adicionar à Tela de Início".
+- **Offline**: depois da primeira visita, todas as telas, o catálogo e seus dados funcionam sem internet. O mapa
+  guarda sozinho as áreas que você vê, e o botão **"Offline"** no Mapa salva a área visível (o mapa inteiro nunca é
+  baixado automaticamente). Configurações mostra o que está disponível offline e o espaço usado.
+- **Atualizações seguras**: uma versão nova só é aplicada quando você clica em "Atualizar". Catálogo novo nunca
+  apaga seus dados.
+- **Mais leve**: o mapa e o validador de dados só são baixados quando você precisa deles.
+- **Acessibilidade**: verificada automaticamente com o axe em 9 páginas, no computador e no celular. Contraste
+  mínimo de 4,5:1, foco visível, navegação por teclado, legendas que não dependem só da cor.
+
+## Testes
+
+- `npm test`: 120 testes unitários e de tela (cálculos, filtros, capítulos, catálogo, coordenadas, banco,
+  migração, backup, offline, páginas).
+- `npm run test:e2e`: 28 testes num navegador de verdade (14 no computador e 14 no celular): todas as páginas,
+  acessibilidade, salvamento depois de recarregar, backup de ida e volta, posição no mapa e uso sem internet.
+- No GitHub, o workflow **"gta6-map · verificação"** roda tudo isso em cada pull request.
+
+## Publicar no GitHub Pages
+
+Veja [`docs/PUBLICACAO.md`](docs/PUBLICACAO.md). Resumo: ative o Pages em Settings → Pages → "GitHub Actions" e
+rode o workflow **"gta6-map · publicar"** na aba Actions. Nada é publicado sem essa ação sua.
 
 ## Estrutura
 
@@ -162,3 +193,16 @@ Regra da arquitetura: as telas (`pages/`, `components/`) **não** têm regra de 
   não depende da cor.
 - **Tamanho**: o JavaScript foi para 766 kB (228 kB compactado) com o Leaflet. A divisão em partes menores
   (carregar o mapa só quando a página Mapa abre) fica para a Fase 8, junto com o cache offline dos tiles.
+
+## Decisões técnicas das Fases 7 e 8
+
+- **vite-plugin-pwa (Workbox)**: gera o Service Worker e o manifest. O app inteiro é guardado na instalação
+  (≈ 1,3 MB); os tiles do mapa **não**, eles entram aos poucos (cache "CacheFirst", até 1500 tiles).
+- **Backup só dos dados pessoais**: o catálogo vem com o app. O formato tem versão (`formatVersion`), é validado
+  com zod e a importação é uma transação única.
+- **Playwright + axe** (só para testes): `@playwright/test` fixado na mesma versão do navegador do ambiente, e
+  `@axe-core/playwright` forçado a usar essa versão (`overrides` no package.json).
+- **Alerta do npm audit**: 4 alertas "moderados" no `minimatch`, usado pelo `workbox-build` só na hora do build;
+  não vai para o app. A correção automática rebaixaria o plugin para uma versão antiga, então foi mantido.
+- **Sincronização entre aparelhos**: ainda não existe. O plano está em [`docs/SINCRONIZACAO.md`](docs/SINCRONIZACAO.md).
+  Por enquanto, use o backup para levar os dados de um aparelho a outro.

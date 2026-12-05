@@ -5,11 +5,11 @@ import { ChapterDetailPage } from '../pages/ChapterDetailPage'
 import { ChaptersPage } from '../pages/ChaptersPage'
 import { CollectiblesPage } from '../pages/CollectiblesPage'
 import { DashboardPage } from '../pages/DashboardPage'
-import { MapPage } from '../pages/MapPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SettingsPage } from '../pages/SettingsPage'
 import { StatsPage } from '../pages/StatsPage'
 import { AppLayout } from './AppLayout'
+import { LazyMapPage } from './LazyMapPage'
 
 /**
  * Tabela de rotas: cada endereço (URL) aponta para uma página.
@@ -21,7 +21,7 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: 'mapa', element: <MapPage /> },
+      { path: 'mapa', element: <LazyMapPage /> },
       { path: 'capitulos', element: <ChaptersPage /> },
       { path: 'capitulos/:chapterId', element: <ChapterDetailPage /> },
       { path: 'atividades', element: <ActivitiesPage /> },

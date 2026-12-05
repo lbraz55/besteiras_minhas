@@ -168,3 +168,33 @@ describe('Dashboard e Estatísticas', () => {
     expect(await screen.findByText(/Catálogo atualizado para a versão v1/)).toBeInTheDocument()
   })
 })
+
+describe('Backup nas Configurações', () => {
+  it('arquivo que não é JSON mostra erro e não altera nada', async () => {
+    const user = userEvent.setup()
+    renderAt('/configuracoes')
+    const input = await screen.findByLabelText('Escolher arquivo de backup')
+    await user.upload(input, new File(['nada a ver'], 'x.json', { type: 'application/json' }))
+    expect(await screen.findByText('O arquivo não é um JSON válido.')).toBeInTheDocument()
+  })
+
+  it('arquivo válido pede confirmação antes de substituir os dados', async () => {
+    const { exportBackup } = await import('../services/backup/backupService')
+    const { setActivityStatus } = await import('../services/progress/activityProgressService')
+    await setActivityStatus(db, 'm1', 'concluida')
+    const backup = await exportBackup(db, 'teste')
+    await db.progress.clear()
+
+    const user = userEvent.setup()
+    renderAt('/configuracoes')
+    const input = await screen.findByLabelText('Escolher arquivo de backup')
+    await user.upload(input, new File([JSON.stringify(backup)], 'meu-backup.json', { type: 'application/json' }))
+    expect(await screen.findByText('Confirmar importação')).toBeInTheDocument()
+    expect(screen.getByText('1 concluídas')).toBeInTheDocument()
+    expect(await db.progress.count()).toBe(0) // nada muda antes de confirmar
+
+    await user.click(screen.getByRole('button', { name: 'Substituir meus dados' }))
+    expect(await screen.findByText(/Backup importado/)).toBeInTheDocument()
+    expect((await db.progress.get('m1'))?.status).toBe('concluida')
+  })
+})

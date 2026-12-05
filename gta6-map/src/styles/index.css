@@ -32,7 +32,7 @@
   /* Estados (usados com ícone + texto, nunca só a cor) */
   --color-ok: #4cc38a;
   --color-warn: #e6a23c;
-  --color-danger: #e5566b;
+  --color-danger: #f27a8b; /* 5,6:1 nos painéis (o #e5566b anterior tinha só 4,1:1) */
 
   /* Tipografia */
   --font-display: 'Oswald', 'Bebas Neue', system-ui, sans-serif;
@@ -142,4 +142,5 @@
 
 .leaflet-control-attribution a {
   color: var(--color-cyan) !important;
+  text-decoration: underline !important; /* link reconhecível sem depender da cor */
 }

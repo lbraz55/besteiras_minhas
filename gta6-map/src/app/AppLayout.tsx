@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { BottomNav } from '../components/layout/BottomNav'
 import { SideNav } from '../components/layout/SideNav'
+import { PwaStatus } from '../components/pwa/PwaStatus'
 import { NAV_ITEMS } from './navigation'
 
 /**
@@ -47,6 +48,7 @@ export function AppLayout() {
       </main>
 
       <BottomNav />
+      <PwaStatus />
     </div>
   )
 }

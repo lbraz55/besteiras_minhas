@@ -1,0 +1,42 @@
+# Verificação automática do GTA VI Interactive Map.
+# Roda em cada pull request e push que mexa em gta6-map/.
+name: gta6-map · verificação
+
+on:
+  pull_request:
+    paths: ['gta6-map/**', '.github/workflows/gta6-map-*.yml']
+  push:
+    paths: ['gta6-map/**', '.github/workflows/gta6-map-*.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: gta6-map
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gta6-map/package-lock.json
+      - run: npm ci
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Testes unitários e de tela
+        run: npm test
+      - name: Instalar navegador para os testes e2e
+        run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta (inclui acessibilidade e offline)
+        run: npm run test:e2e
+        env:
+          CI: 'true'

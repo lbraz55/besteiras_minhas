@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import catalogJson from '../data/catalog/catalog.json'
-import { installCatalog } from '../services/catalog/catalogService'
 import { db } from '../services/database/db'
 
 type State = { kind: 'loading' } | { kind: 'ready' } | { kind: 'error'; message: string }
@@ -14,7 +13,16 @@ export function CatalogBootstrap({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
-    installCatalog(db, catalogJson)
+    const prepare = async () => {
+      // Se esta versão do catálogo já está instalada, não há nada a fazer.
+      const installed = await db.meta.get('catalogVersion')
+      if (installed?.value === catalogJson.catalogVersion) return
+      // Só aqui carregamos o validador (zod), que é grande: na maioria das
+      // aberturas do app ele nem é baixado.
+      const { installCatalog } = await import('../services/catalog/catalogService')
+      await installCatalog(db, catalogJson)
+    }
+    prepare()
       .then(() => !cancelled && setState({ kind: 'ready' }))
       .catch((error: unknown) => {
         console.error(error)

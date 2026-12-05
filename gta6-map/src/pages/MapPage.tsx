@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { LeonidaMap, type MapMarkerItem, type MapMode } from '../components/map/LeonidaMap'
+import { LeonidaMap, type MapMarkerItem, type MapMode, type MapView } from '../components/map/LeonidaMap'
+import { OfflineAreaPanel } from '../components/map/OfflineAreaPanel'
 import { ActivityMapDetails, CustomMarkerDetails, NewMarkerForm } from '../components/map/MapDetailPanel'
 import { MapFiltersPanel } from '../components/map/MapFiltersPanel'
 import { MapLegend } from '../components/map/MapLegend'
@@ -16,7 +17,7 @@ import { addCustomMarker, setUserPosition } from '../services/map/markersService
 import { statusOf } from '../services/progress/progressCalc'
 import type { NormalizedPoint } from '../types/map'
 
-type Panel = 'filtros' | 'legenda' | null
+type Panel = 'filtros' | 'legenda' | 'offline' | null
 
 const toolBtn = (active: boolean) =>
   [
@@ -37,6 +38,7 @@ export function MapPage() {
   const [adding, setAdding] = useState(false)
   const [newPoint, setNewPoint] = useState<NormalizedPoint | null>(null)
   const [focus, setFocus] = useState<{ point: NormalizedPoint; seq: number } | null>(null)
+  const [view, setView] = useState<MapView | null>(null)
 
   const positioning = positioningId ? data?.allActivities.find((a) => a.id === positioningId) : undefined
 
@@ -174,6 +176,8 @@ export function MapPage() {
     panelContent = <MapFiltersPanel data={data} filters={filters} onChange={setFilters} />
   } else if (panel === 'legenda') {
     panelContent = <MapLegend categories={data.categories} />
+  } else if (panel === 'offline') {
+    panelContent = <OfflineAreaPanel view={view} />
   }
 
   return (
@@ -187,6 +191,7 @@ export function MapPage() {
         mode={mode}
         focus={focus}
         picking={Boolean(positioning || adding)}
+        onViewChange={setView}
       />
 
       {/* Barra de ferramentas sobre o mapa */}
@@ -251,6 +256,9 @@ export function MapPage() {
               </button>
             ))}
           </div>
+          <button type="button" aria-pressed={panel === 'offline'} className={toolBtn(panel === 'offline')} onClick={() => { setSelectedKey(null); setPanel(panel === 'offline' ? null : 'offline') }}>
+            Offline
+          </button>
           <button type="button" aria-pressed={adding} className={toolBtn(adding)} onClick={() => { if (adding) cancelModes(); else { setAdding(true); setSelectedKey(null); setPanel(null) } }}>
             {adding ? 'Cancelar ponto' : '+ Ponto'}
           </button>
@@ -275,6 +283,7 @@ export function MapPage() {
         <div className="absolute inset-x-2 bottom-2 z-[1000] max-h-[60%] overflow-auto rounded-2xl border border-line bg-surface/97 p-4 shadow-2xl backdrop-blur md:inset-x-auto md:top-3 md:right-3 md:bottom-auto md:max-h-[calc(100%-1.5rem)] md:w-96">
           {panel === 'filtros' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Filtros do mapa</h2>}
           {panel === 'legenda' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Legenda</h2>}
+          {panel === 'offline' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Mapa offline</h2>}
           {panelContent}
         </div>
       )}

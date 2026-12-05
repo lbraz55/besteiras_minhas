@@ -31,6 +31,13 @@ interface Props {
   /** Quando muda, o mapa voa até o ponto. */
   focus: { point: NormalizedPoint; seq: number } | null
   picking: boolean
+  /** Avisa a área visível (normalizada) e o zoom sempre que o mapa para de mexer. */
+  onViewChange?: (view: MapView) => void
+}
+
+export interface MapView {
+  bounds: { min: NormalizedPoint; max: NormalizedPoint }
+  zoom: number
 }
 
 const bounds = imageBounds(LEONIDA_MAP)
@@ -61,6 +68,25 @@ function ClickHandler({ onMapClick }: { onMapClick: Props['onMapClick'] }) {
   return null
 }
 
+function ViewReporter({ onViewChange }: { onViewChange?: Props['onViewChange'] }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!onViewChange) return
+    const report = () => {
+      const b = map.getBounds()
+      const nw = fromLatLng([b.getNorth(), b.getWest()], LEONIDA_MAP)
+      const se = fromLatLng([b.getSouth(), b.getEast()], LEONIDA_MAP)
+      onViewChange({ bounds: { min: nw, max: se }, zoom: map.getZoom() })
+    }
+    report()
+    map.on('moveend zoomend', report)
+    return () => {
+      map.off('moveend zoomend', report)
+    }
+  }, [map, onViewChange])
+  return null
+}
+
 function FocusController({ focus }: { focus: Props['focus'] }) {
   const map = useMap()
   useEffect(() => {
@@ -70,7 +96,7 @@ function FocusController({ focus }: { focus: Props['focus'] }) {
   return null
 }
 
-export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, focus, picking }: Props) {
+export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, focus, picking, onViewChange }: Props) {
   const padded = useMemo(() => L.latLngBounds(bounds).pad(0.15), [])
 
   return (
@@ -102,6 +128,7 @@ export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, f
         <ZoomControl position="bottomright" zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
         <ClickHandler onMapClick={onMapClick} />
         <FocusController focus={focus} />
+        <ViewReporter onViewChange={onViewChange} />
         {markers.map((m) => (
           <Marker
             key={m.key}

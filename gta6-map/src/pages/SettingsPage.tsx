@@ -1,3 +1,5 @@
+import { BackupSection } from '../components/settings/BackupSection'
+import { OfflineSection } from '../components/settings/OfflineSection'
 import { LoadingState } from '../components/ui/LoadingState'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useAppData } from '../hooks/useAppData'
@@ -31,7 +33,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Configurações" subtitle="Preferências, proteção contra spoilers e informações do app." />
+      <PageHeader title="Configurações" subtitle="Preferências, spoilers, backup, uso offline e informações do app." />
       {!data ? (
         <LoadingState />
       ) : (
@@ -51,6 +53,9 @@ export function SettingsPage() {
             />
           </section>
 
+          <BackupSection />
+          <OfflineSection />
+
           <section className="rounded-xl border border-line bg-panel p-5">
             <h2 className="font-display text-lg font-medium uppercase">Sobre</h2>
             <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
@@ -64,7 +69,7 @@ export function SettingsPage() {
                 {data.allActivities.filter((a) => a.verification === 'demo').length} de demonstração
               </dd>
               <dt className="text-muted">Seus dados</dt>
-              <dd>Salvos automaticamente neste aparelho (IndexedDB). Backup e importação chegam na Fase 7.</dd>
+              <dd>Salvos automaticamente neste aparelho (IndexedDB).</dd>
             </dl>
           </section>
 
