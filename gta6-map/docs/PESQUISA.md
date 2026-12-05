@@ -1,10 +1,11 @@
 # Pesquisa sobre GTA VI: fontes e estado de verificação
 
-Data da pesquisa: **5 de dezembro de 2026**.
+Data da pesquisa: **5 de dezembro de 2026** (atualizada no mesmo dia, nas Fases 2 e 3).
 
-**Como foi feita:** buscas na web. As páginas das fontes **não puderam ser abertas por inteiro**, porque a rede
-deste ambiente bloqueia esses sites. Por isso, tudo abaixo vem dos resumos dos resultados de busca e está marcado
-como **em verificação** até ser conferido na página original ou no jogo.
+**Como foi feita:** buscas na web. O site da Rockstar foi aberto diretamente. As páginas dos outros sites
+**não puderam ser abertas por inteiro**, porque a rede deste ambiente as bloqueia, então as informações deles vêm
+dos resumos dos resultados de busca. Por isso, as missões estão marcadas como **em verificação** até serem
+conferidas no jogo.
 
 Estados usados: ✅ confirmado (várias fontes concordam) · 🟡 em verificação (fontes divergem ou só uma fonte) · ❌ não confirmado.
 
@@ -43,13 +44,21 @@ Fontes: [GamesRadar](https://www.gamesradar.com/games/grand-theft-auto/gta-6-mis
 
 ## Mapa de Leonida
 
-- ✅ A Rockstar publicou um **mapa oficial de Leonida** para download gratuito no dia do lançamento (19/11/2026),
-  na página de downloads do site oficial de GTA VI (seção Art, item "Leonida Map & Cover Art Poster").
+- ✅ **Conferido no site oficial:** a página https://www.rockstargames.com/VI/downloads tem o item
+  "Leonida Map & Cover Art Poster" ("Get print-ready formats of the official game map and cover art poster").
+  O arquivo `Leonida_Map_Poster_Printable.zip` tem 45 MB e data de 19/11/2026. Na Fase 4 ele vira a base do mapa.
 - 🟡 Resolução: as fontes citam 2805 × 3840 px (versão de tela) e 5775 × 7900 px a 300 dpi (versão para impressão).
 - ✅ Seis regiões citadas pela Rockstar: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia e
   Mount Kalaga National Park.
 - 🟡 Condados no pôster: Lummox, Kelly, Leonard, Vice-Dale e Mariana (uma fonte fala em 5, outra em pelo menos 6).
-- ❌ **Termos de uso do arquivo oficial: ainda não lidos.** É o próximo passo antes de colocar a imagem no app.
+- 🟡 **Termos de uso:** a página de downloads não traz termos próprios, e a página jurídica da Rockstar só carrega
+  com JavaScript. A regra que se aplica é a
+  [política da Rockstar sobre material protegido](https://support.rockstargames.com/pt-BR/articles/7bNaeoMFTV0iUDGhStTXvz):
+  a Take-Two **geralmente não se opõe** ao uso por fãs **sem fins comerciais** e **sem estragar a história de
+  propósito**, mas pode pedir a remoção a qualquer momento. Consequências para o app:
+  - nada de anúncios, cobrança ou patrocínio;
+  - proteção contra spoilers ligada por padrão, e nenhuma descrição narrativa das missões;
+  - crédito à Rockstar na tela do mapa.
 - Mapas interativos de fãs (GTABase, gta6bible, State of Leonida etc.) existem, mas são obras de terceiros.
   Usaremos esses sites só como **fonte para conferir fatos**, sem copiar textos, imagens ou bancos de dados.
 
@@ -58,6 +67,21 @@ Fontes: [DualShockers](https://www.dualshockers.com/you-can-now-download-and-pri
 [games.gg](https://games.gg/news/gta-6-leonida-map-free-printable-download/),
 [allthings.how](https://allthings.how/gta-6-map-leonida-official/),
 [whengta6](https://www.whengta6.com/guides/gta-6-printable-map).
+
+## Missões cadastradas no catálogo (versão 2026.12.05-1)
+
+| Capítulo | Cadastradas (principais + opcionais) | Esperado pelas fontes | Observação |
+|---|---|---|---|
+| 1 | 14 + 2 | 22 | Ordem do meio do capítulo diverge; opcionais "não confirmadas" |
+| 2 | 11 + 2 | 11 | Lista completa segundo a maioria das fontes |
+| 3 | 26 + 1 | 26 | Lista completa (GamesRadar e G2A) |
+| 4 | 12 | 25 | Muitas fontes escondem nomes; ordem desconhecida |
+| 5 | 7 | 7 | Ordem de "VC Baby" e "Doggie Bag" diverge |
+
+Fontes extras desta etapa: [gta6chapters.org](https://gta6chapters.org/chapter-1),
+[Vice Checklist](https://vicechecklist.com/missions/chapter-1/),
+[Duuro Plays](https://duuro.net/blog/gta-6-chapter-2-mission-list),
+[Dexerto](https://www.dexerto.com/wikis/gta-6/mission-list/).
 
 ## Furtividade (stealth)
 

@@ -15,7 +15,9 @@ export function AppLayout() {
   // Atualiza o título da aba e leva o foco ao conteúdo ao trocar de página
   // (leitores de tela anunciam a nova página).
   useEffect(() => {
-    const current = NAV_ITEMS.find((item) => item.path === location.pathname)
+    const current =
+      NAV_ITEMS.find((item) => item.path === location.pathname) ??
+      NAV_ITEMS.find((item) => item.path !== '/' && location.pathname.startsWith(`${item.path}/`))
     document.title = current ? `${current.label} · GTA VI Interactive Map` : 'GTA VI Interactive Map'
     mainRef.current?.focus({ preventScroll: true })
   }, [location.pathname])

@@ -1,19 +1,17 @@
-import { EmptyState } from '../components/ui/EmptyState'
+import { ActivityBrowser } from '../components/activities/ActivityBrowser'
+import { LoadingState } from '../components/ui/LoadingState'
 import { PageHeader } from '../components/ui/PageHeader'
+import { useAppData } from '../hooks/useAppData'
 
 export function ActivitiesPage() {
+  const data = useAppData()
   return (
     <>
       <PageHeader
         title="Atividades"
-        subtitle="Missões, easter eggs, roubos, exploração, colecionáveis e desafios em um catálogo pesquisável."
+        subtitle="Missões, easter eggs, roubos, exploração, colecionáveis e desafios. Combine os filtros à vontade."
       />
-      <EmptyState icon="activities" title="Catálogo vazio" phase="Fase 3">
-        <p>
-          Cada atividade terá uma ficha com descrição, região, requisitos, fontes e estado de verificação
-          (confirmada, em verificação ou não confirmada).
-        </p>
-      </EmptyState>
+      {data ? <ActivityBrowser data={data} /> : <LoadingState />}
     </>
   )
 }

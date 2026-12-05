@@ -1,5 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { ActivitiesPage } from '../pages/ActivitiesPage'
+import { ActivityDetailPage } from '../pages/ActivityDetailPage'
+import { ChapterDetailPage } from '../pages/ChapterDetailPage'
 import { ChaptersPage } from '../pages/ChaptersPage'
 import { CollectiblesPage } from '../pages/CollectiblesPage'
 import { DashboardPage } from '../pages/DashboardPage'
@@ -21,7 +23,9 @@ export const routes: RouteObject[] = [
       { index: true, element: <DashboardPage /> },
       { path: 'mapa', element: <MapPage /> },
       { path: 'capitulos', element: <ChaptersPage /> },
+      { path: 'capitulos/:chapterId', element: <ChapterDetailPage /> },
       { path: 'atividades', element: <ActivitiesPage /> },
+      { path: 'atividades/:activityId', element: <ActivityDetailPage /> },
       { path: 'colecionaveis', element: <CollectiblesPage /> },
       { path: 'estatisticas', element: <StatsPage /> },
       { path: 'configuracoes', element: <SettingsPage /> },
