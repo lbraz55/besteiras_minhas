@@ -8,6 +8,8 @@ import { LoadingState } from '../components/ui/LoadingState'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useAppData } from '../hooks/useAppData'
 import { db } from '../services/database/db'
+import { gridCell } from '../services/map/coordinates'
+import { LEONIDA_MAP } from '../services/map/leonidaMap'
 import { setActivityNote } from '../services/progress/activityProgressService'
 import { statusOf } from '../services/progress/progressCalc'
 
@@ -85,6 +87,8 @@ export function ActivityDetailPage() {
   const subcategory = category?.subcategories.find((s) => s.id === activity.subcategoryId)
   const region = activity.regionId ? data.regionById.get(activity.regionId) : undefined
   const sources = activity.sourceIds.map((id) => data.sources.find((s) => s.id === id)).filter((s) => s !== undefined)
+  const position = data.positionOf(activity)
+  const cell = position ? gridCell(position, LEONIDA_MAP) : null
   const availabilityChapter = activity.availability.kind === 'a_partir_de' ? data.chapterById.get(activity.availability.chapterId) : undefined
 
   if (data.isActivityHidden(activity) && !revealed) {
@@ -156,7 +160,19 @@ export function ActivityDetailPage() {
               <dt className="text-muted">Região</dt>
               <dd>{region?.name ?? 'Não informada'}</dd>
               <dt className="text-muted">No mapa</dt>
-              <dd>{activity.position ? `Posição ${activity.position.accuracy}` : 'Sem posição (Fase 4)'}</dd>
+              <dd>
+                {position ? (
+                  <>
+                    {cell && <span className="font-mono">{cell} · </span>}
+                    {position.origin === 'usuario' ? 'marcada por você (aproximada)' : `do catálogo (${position.accuracy})`}
+                  </>
+                ) : (
+                  'Sem posição'
+                )}
+                <Link to={`/mapa?posicionar=${activity.id}`} className="mt-1 block text-cyan underline underline-offset-2">
+                  {position ? 'Reposicionar no mapa' : 'Marcar posição no mapa'}
+                </Link>
+              </dd>
               <dt className="text-muted">Atualizado</dt>
               <dd className="font-mono">{activity.updatedAt}</dd>
               <dt className="text-muted">ID</dt>

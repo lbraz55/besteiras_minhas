@@ -20,7 +20,7 @@ export function ProgressBar({ summary, label }: { summary: ProgressSummary; labe
         className="h-2 overflow-hidden rounded-full bg-bg"
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-pink to-cyan transition-[width] duration-500"
+          className="h-full rounded-full bg-cyan transition-[width] duration-500"
           style={{ width: `${summary.percent}%` }}
         />
       </div>

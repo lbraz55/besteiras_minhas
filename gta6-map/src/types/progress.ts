@@ -42,6 +42,8 @@ export type HistoryEventType =
   | 'capitulo_concluido'
   | 'capitulo_reaberto'
   | 'catalogo_atualizado'
+  | 'posicao_definida'
+  | 'ponto_personalizado'
 
 /** Registro do histórico de alterações (usado nas Estatísticas). */
 export interface HistoryEntry {

@@ -5,17 +5,17 @@ Guia **independente e não oficial** de exploração e acompanhamento de progres
 
 > Sem vínculo com a Rockstar Games ou a Take-Two Interactive.
 
-## Estado atual: Fases 1, 2 e 3 concluídas
+## Estado atual: Fases 1 a 6 concluídas
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
 | 1 | React + TypeScript + Vite, identidade visual, navegação | ✅ pronta |
 | 2 | Capítulos e campanha (banco local) | ✅ pronta |
 | 3 | Catálogo e fichas de atividades | ✅ pronta |
-| 4 | Base cartográfica e mapa interativo | ⏳ próxima |
-| 5 | Marcadores, filtros e pesquisa | — |
-| 6 | Progresso, Dashboard e estatísticas | — |
-| 7 | IndexedDB, backup e PWA | — |
+| 4 | Base cartográfica e mapa interativo | ✅ pronta |
+| 5 | Marcadores, filtros e pesquisa | ✅ pronta |
+| 6 | Progresso, Dashboard e estatísticas | ✅ pronta |
+| 7 | IndexedDB, backup e PWA | ⏳ próxima |
 | 8 | Offline, acessibilidade, testes e publicação | — |
 
 As páginas ainda sem conteúdo mostram um aviso **"Em construção"** com a fase em que o conteúdo chega.
@@ -69,6 +69,27 @@ Rode todos **dentro da pasta `gta6-map`**:
   nunca é apagado.
 
 Como editar o catálogo (o "painel administrativo" desta fase): veja [`docs/CATALOGO.md`](docs/CATALOGO.md).
+
+## O que já funciona (Fases 4, 5 e 6)
+
+- **Mapa oficial de Leonida** (pôster publicado pela Rockstar em 19/11/2026), com zoom e arraste, cortado em
+  970 tiles (≈ 7,5 MB). Origem, direitos e sistema de coordenadas: [`public/maps/metadata/SOURCE.md`](public/maps/metadata/SOURCE.md).
+- **Duas camadas sobre as mesmas coordenadas:** "Oficial" (o pôster como é) e "Exploração" (o mesmo mapa
+  escurecido, para os marcadores se destacarem).
+- **Marcadores**: a forma e o símbolo indicam a categoria (círculo M = missão, losango ? = easter egg,
+  quadrado $ = roubo, triângulo P = exploração, hexágono C = colecionável, pentágono D = desafio). A cor só reforça.
+  Selos indicam concluída/em andamento, contorno dourado indica favorita e borda tracejada indica posição aproximada.
+- **Posicionar atividades**: o catálogo ainda não tem coordenadas confirmadas. Na ficha de uma atividade, toque em
+  "Marcar posição no mapa" e depois no local do mapa. A posição fica salva no aparelho como "aproximada".
+- **Pontos personalizados**: botão "+ Ponto", com nome e anotação; dá para editar e apagar.
+- **Filtros combinados** (capítulo, categoria, região, status, favoritas, ocultar concluídas) e **busca** no mapa.
+- **Quadrante da grade do pôster** (ex.: G7) em cada marcador e na ficha.
+- **Contagem honesta** no mapa: quantas atividades estão no mapa, quantas não têm posição e quantas estão
+  ocultas por spoiler.
+- **Dashboard**: capítulo atual, totais, sugestões de próximas atividades (só a partir dos dados: próxima missão
+  na ordem, avisos, opcionais e favoritas), últimas concluídas e progresso por categoria.
+- **Estatísticas**: relatório de pendências com recomendações, tabelas por capítulo, categoria e região, e
+  histórico das 30 alterações mais recentes.
 
 ## Estrutura
 
@@ -126,3 +147,18 @@ Regra da arquitetura: as telas (`pages/`, `components/`) **não** têm regra de 
 - **Percentual arredondado para baixo**: 99,9% aparece como 99%, nunca como 100% antes da hora.
 - **Tamanho**: o JavaScript passou de 327 kB para 579 kB (173 kB compactado) por causa do zod e do Dexie.
   O Vite avisa sobre arquivos acima de 500 kB; a divisão em partes menores fica para a Fase 8.
+
+## Decisões técnicas das Fases 4 a 6
+
+- **Leaflet + react-leaflet**: o Leaflet desenha o mapa e o react-leaflet liga ele ao React. O Leaflet **não**
+  fornece o mapa do jogo: os tiles vêm do pôster oficial, gerados por `scripts/generate_tiles.py` (Python + Pillow).
+- **`CRS.Simple`**: o mapa é tratado como uma imagem plana, sem latitude/longitude reais. As coordenadas são
+  normalizadas (0 a 1), e a conversão está em `src/services/map/coordinates.ts`, com testes e três pontos de controle.
+- **Banco versão 2**: foram criadas as tabelas `customMarkers` e `userPositions`. A migração foi testada: um banco
+  da versão 1 abre na versão 2 sem perder o progresso.
+- **Cores dos marcadores**: validadas com o script do guia de visualização. Nenhuma paleta de 6 cores é segura para
+  daltônicos num mapa, por isso a identidade vem da forma e do símbolo.
+- **Gráficos das estatísticas**: tabelas com barras de uma cor só e os números escritos ao lado, então a leitura
+  não depende da cor.
+- **Tamanho**: o JavaScript foi para 766 kB (228 kB compactado) com o Leaflet. A divisão em partes menores
+  (carregar o mapa só quando a página Mapa abre) fica para a Fase 8, junto com o cache offline dos tiles.

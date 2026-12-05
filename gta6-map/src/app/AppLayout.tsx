@@ -37,7 +37,11 @@ export function AppLayout() {
         id="conteudo"
         ref={mainRef}
         tabIndex={-1}
-        className="min-w-0 flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 md:pb-10 lg:px-10"
+        className={
+          location.pathname === '/mapa'
+            ? 'min-w-0 flex-1 outline-none' // o mapa ocupa a tela inteira
+            : 'min-w-0 flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 md:pb-10 lg:px-10'
+        }
       >
         <Outlet />
       </main>

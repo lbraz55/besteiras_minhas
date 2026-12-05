@@ -121,3 +121,50 @@ describe('Colecionáveis', () => {
     expect(screen.queryByText('Missão Um')).not.toBeInTheDocument()
   })
 })
+
+describe('Mapa', () => {
+  it('abre com o mapa, a barra de ferramentas e a contagem honesta de posições', async () => {
+    renderAt('/mapa')
+    expect(await screen.findByRole('region', { name: 'Mapa de Leonida' })).toBeInTheDocument()
+    expect(await screen.findByText(/0 no mapa · 3 sem posição/)).toBeInTheDocument()
+  })
+
+  it('o modo posicionar mostra o aviso com o nome da atividade', async () => {
+    renderAt('/mapa?posicionar=m1')
+    expect(await screen.findByText(/Toque no mapa onde fica/)).toBeInTheDocument()
+    expect(screen.getByText('Missão Um')).toBeInTheDocument()
+  })
+
+  it('a legenda lista as categorias', async () => {
+    const user = userEvent.setup()
+    renderAt('/mapa')
+    await user.click(await screen.findByRole('button', { name: 'Legenda' }))
+    expect(screen.getByText('Ponto personalizado (seu)')).toBeInTheDocument()
+    expect(screen.getByText('Concluída (selo verde ✓)')).toBeInTheDocument()
+  })
+})
+
+describe('Dashboard e Estatísticas', () => {
+  it('Dashboard sugere a próxima missão do capítulo atual', async () => {
+    const base = smallCatalog()
+    await installCatalog(db, {
+      ...base,
+      catalogVersion: 'v-dash',
+      activities: base.activities.map((a) => (a.id === 'm1' ? { ...a, subcategoryId: 'principal' } : a)),
+    })
+    await db.campaign.put({ id: 'campaign', currentChapterId: 'ch1', completedChapterIds: [], updatedAt: '' })
+    renderAt('/')
+    expect(await screen.findByText('Sugestões de próximas atividades')).toBeInTheDocument()
+    expect(await screen.findByText(/Próxima missão principal \(#1\)/)).toBeInTheDocument()
+    expect(screen.getByText(/não/, { selector: 'strong' })).toBeInTheDocument()
+  })
+
+  it('Estatísticas mostram relatório, tabelas e histórico', async () => {
+    await db.campaign.put({ id: 'campaign', currentChapterId: null, completedChapterIds: ['ch1'], updatedAt: '' })
+    renderAt('/estatisticas')
+    expect(await screen.findByText(/Capítulo 1 está marcado como concluído/)).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: 'Por capítulo' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: 'Por região' })).toBeInTheDocument()
+    expect(await screen.findByText(/Catálogo atualizado para a versão v1/)).toBeInTheDocument()
+  })
+})

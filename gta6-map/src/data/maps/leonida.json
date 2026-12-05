@@ -1,0 +1,31 @@
+{
+  "id": "leonida-oficial",
+  "name": "Mapa oficial de Leonida",
+  "imageWidth": 5775,
+  "imageHeight": 7900,
+  "tileSize": 256,
+  "maxNativeZoom": 5,
+  "maxZoom": 6,
+  "tilePath": "maps/tiles/leonida/{z}/{x}/{y}.webp",
+  "attribution": "Mapa © Rockstar Games — uso de fã, sem fins comerciais",
+  "frame": { "left": 198, "top": 198, "right": 5577, "bottom": 7701 },
+  "grid": {
+    "originX": 187,
+    "originY": 47,
+    "cellSize": 600,
+    "columns": 9,
+    "rows": 13
+  },
+  "controlPoints": [
+    { "label": "Rótulo VICE CITY", "x": 0.6634, "y": 0.5199, "expectedCell": "G7" },
+    { "label": "Rótulo PORT GELLHORN", "x": 0.3077, "y": 0.3518, "expectedCell": "E3" },
+    { "label": "Rótulo VCIA (aeroporto)", "x": 0.5610, "y": 0.5605, "expectedCell": "H6" }
+  ],
+  "source": {
+    "file": "Leonida_Map_Poster_Printable.jpg (dentro de Leonida_Map_Poster_Printable.zip)",
+    "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip",
+    "page": "https://www.rockstargames.com/VI/downloads",
+    "publishedAt": "2026-11-19",
+    "downloadedAt": "2026-12-05"
+  }
+}
