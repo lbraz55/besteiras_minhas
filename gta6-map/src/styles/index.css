@@ -1,0 +1,97 @@
+/*
+ * Estilos globais + tokens de design "Vice City Neon".
+ *
+ * Tokens são variáveis com nome (ex.: --color-pink) usadas no app inteiro.
+ * Mudar a cor aqui muda o app todo, sem caçar valores espalhados.
+ * O Tailwind v4 transforma cada token em classes (ex.: bg-panel, text-pink).
+ */
+@import 'tailwindcss';
+
+/* Fontes auto-hospedadas: funcionam offline e não dependem do Google. */
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/roboto-mono/400.css';
+
+@theme {
+  /* Paleta base */
+  --color-bg: #111318;
+  --color-surface: #1a1d24;
+  --color-panel: #242833;
+  --color-panel-hover: #2c3140;
+  --color-line: #353a48;
+  --color-text: #f1f2f5;
+  --color-muted: #a9aebc; /* contraste 8,4:1 sobre o fundo */
+  --color-pink: #d94b91;
+  --color-pink-soft: #ef7ab4; /* rosa claro para textos pequenos (7,2:1); o rosa base fica só em destaques */
+  --color-cyan: #36bbd0;
+  --color-gold: #d4af37;
+
+  /* Estados (usados com ícone + texto, nunca só a cor) */
+  --color-ok: #4cc38a;
+  --color-warn: #e6a23c;
+  --color-danger: #e5566b;
+
+  /* Tipografia */
+  --font-display: 'Oswald', 'Bebas Neue', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+
+  /* Brilho neon discreto */
+  --shadow-neon-pink: 0 0 0 1px rgb(217 75 145 / 0.45), 0 0 18px -4px rgb(217 75 145 / 0.55);
+  --shadow-neon-cyan: 0 0 0 1px rgb(54 187 208 / 0.45), 0 0 18px -4px rgb(54 187 208 / 0.5);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+
+  /* Foco sempre visível para quem navega pelo teclado. */
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Respeita quem pediu menos animação no sistema operacional. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Linha de "pôr do sol" usada com moderação em cabeçalhos. */
+  .sunset-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-pink), var(--color-gold) 50%, var(--color-cyan));
+    border-radius: 2px;
+  }
+}
