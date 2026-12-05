@@ -1,0 +1,16 @@
+{
+  // Ambiente do GitHub Codespaces para o projeto gta6-map.
+  // Node 22 já vem instalado; as dependências são instaladas ao criar o Codespace.
+  "name": "gta6-map",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "cd gta6-map && npm ci",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "GTA VI Map (dev)", "onAutoForward": "openPreview" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["bradlc.vscode-tailwindcss", "oxc.oxc-vscode"]
+    }
+  }
+}

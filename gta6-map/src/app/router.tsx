@@ -1,0 +1,36 @@
+import { createBrowserRouter, type RouteObject } from 'react-router'
+import { ActivitiesPage } from '../pages/ActivitiesPage'
+import { ChaptersPage } from '../pages/ChaptersPage'
+import { CollectiblesPage } from '../pages/CollectiblesPage'
+import { DashboardPage } from '../pages/DashboardPage'
+import { MapPage } from '../pages/MapPage'
+import { NotFoundPage } from '../pages/NotFoundPage'
+import { SettingsPage } from '../pages/SettingsPage'
+import { StatsPage } from '../pages/StatsPage'
+import { AppLayout } from './AppLayout'
+
+/**
+ * Tabela de rotas: cada endereço (URL) aponta para uma página.
+ * Exportada separada para os testes poderem usar um roteador em memória.
+ */
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <DashboardPage /> },
+      { path: 'mapa', element: <MapPage /> },
+      { path: 'capitulos', element: <ChaptersPage /> },
+      { path: 'atividades', element: <ActivitiesPage /> },
+      { path: 'colecionaveis', element: <CollectiblesPage /> },
+      { path: 'estatisticas', element: <StatsPage /> },
+      { path: 'configuracoes', element: <SettingsPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]
+
+export const router = createBrowserRouter(routes, {
+  // Permite publicar o app numa subpasta (ex.: GitHub Pages) na Fase 8.
+  basename: import.meta.env.BASE_URL,
+})
