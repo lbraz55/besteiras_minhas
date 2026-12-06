@@ -52,7 +52,7 @@ describe('posição de atividade', () => {
   })
 })
 
-describe('migração do banco (versão 1 → 2)', () => {
+describe('migração do banco (versão 1 → atual)', () => {
   it('abrir um banco antigo na versão nova mantém o progresso', async () => {
     const name = `migracao-${Date.now()}`
     const v1 = new Dexie(name)
@@ -64,7 +64,8 @@ describe('migração do banco (versão 1 → 2)', () => {
     const v2 = new GtaMapDatabase(name)
     expect((await v2.progress.get('m1'))?.status).toBe('concluida')
     expect(await v2.customMarkers.count()).toBe(0)
-    expect(v2.verno).toBe(2)
+    expect(v2.verno).toBe(3)
+    expect(await v2.catalogEdits.count()).toBe(0)
   })
 })
 

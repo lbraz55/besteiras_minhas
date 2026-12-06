@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
+import { CountControl } from '../components/activities/CountControl'
 import { FavoriteButton } from '../components/activities/FavoriteButton'
 import { StatusControl } from '../components/activities/StatusControl'
 import { Tag, VerificationBadge } from '../components/ui/Badges'
@@ -122,6 +123,11 @@ export function ActivityDetailPage() {
             <StatusControl activityId={activity.id} value={statusOf(data.progress, activity.id)} />
             <FavoriteButton activityId={activity.id} active={Boolean(progress?.favorite)} />
           </div>
+          {activity.completion && (
+            <div className="rounded-xl border border-line bg-panel p-4">
+              <CountControl activityId={activity.id} completion={activity.completion} value={progress?.count ?? 0} />
+            </div>
+          )}
 
           {activity.warnings.length > 0 && (
             <section className="rounded-xl border border-gold/60 bg-surface p-4 text-sm">

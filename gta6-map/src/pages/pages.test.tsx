@@ -198,3 +198,26 @@ describe('Backup nas Configurações', () => {
     expect((await db.progress.get('m1'))?.status).toBe('concluida')
   })
 })
+
+describe('Editor do catálogo', () => {
+  it('salva uma correção e ela aparece na ficha', async () => {
+    const user = userEvent.setup()
+    renderAt('/editor')
+    await user.type(await screen.findByRole('searchbox', { name: 'Buscar atividade para editar' }), 'Missão Um')
+    await user.click(screen.getByRole('button', { name: 'Editar' }))
+    const stealth = screen.getByLabelText(/Abordagem furtiva/)
+    await user.type(stealth, 'Entre pelos fundos.')
+    await user.click(screen.getByRole('button', { name: 'Salvar correção' }))
+    await waitFor(async () => expect((await db.catalogEdits.get('m1'))?.changes.stealthTip).toBe('Entre pelos fundos.'))
+  })
+})
+
+describe('Rota de 100% no mapa', () => {
+  it('abre o painel e calcula a rota do condado', async () => {
+    const user = userEvent.setup()
+    renderAt('/mapa')
+    await user.click(await screen.findByRole('button', { name: 'Rota 100%' }))
+    await user.click(screen.getByRole('button', { name: 'Gerar rota' }))
+    expect(await screen.findByText(/parada\(s\) na rota/)).toBeInTheDocument()
+  })
+})

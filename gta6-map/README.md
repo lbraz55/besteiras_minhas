@@ -109,12 +109,34 @@ Como editar o catálogo (o "painel administrativo" desta fase): veja [`docs/CATA
 - **Acessibilidade**: verificada automaticamente com o axe em 9 páginas, no computador e no celular. Contraste
   mínimo de 4,5:1, foco visível, navegação por teclado, legendas que não dependem só da cor.
 
+## Catálogo ampliado e novidades (versão 0.9)
+
+- **343 registros** (antes 81), 155 com posição no mapa:
+  - **Missões**: capítulos 1 (22) e 4 (25) completos, com ordem; avisos de ponto sem volta e itens perdíveis
+    (Tourist Trap, Checking Out, Sunset, Safe Word, The Missing Link…); 14 cadeias de Strangers & Freaks.
+  - **Requisitos dos 100%**: os 35 itens que as fontes listam (roubos, receptação, colecionáveis, corridas,
+    esportes, descobertas), cada um com **contador** (ex.: 37 de 50 assaltos, US$ 60.000 de US$ 100.000).
+  - **Roubos** com abordagem furtiva tirada de guias (Focus para portas com alarme, snap gun, câmeras…).
+  - **Corridas, golfe, minigolfe e tiro**, posicionados no local que aparece no mapa oficial.
+  - **Tesouros de Kenton** (7 naufrágios), **esconderijos** (5), **easter eggs e mistérios** (15) e **troféus** (16).
+  - **131 locais do mapa oficial** (cidades, bairros, ilhas, baías, parques e pontos de interesse), com nome e posição
+    lidos no pôster da Rockstar e o condado estimado.
+- **Regiões = os 5 condados do mapa oficial** (Lummox, Kelly, Leonard, Vice-Dale e Mariana).
+- **Rota de 100%** (botão "Rota 100%" no Mapa): escolha um condado e, se quiser, uma categoria; o app ordena as
+  atividades pendentes com posição, da mais perto para a mais longe a partir do centro da tela, mostra a sequência no
+  mapa e deixa marcar cada uma. As que podem ser perdidas ou têm aviso vêm primeiro; atividades de capítulos ainda não
+  liberados (ou ocultas por spoiler) ficam de fora. Não mostra distâncias nem tempos, porque o pôster não tem escala de jogo confiável.
+- **Editor do catálogo** (Configurações → Editor do catálogo): corrija dicas de furtividade, verificação, condado e
+  outros campos com o que você confere no jogo. As correções valem na hora, vão no backup e podem ser exportadas como um
+  `catalog.json` completo e validado (inclui as posições que você marcou no mapa) para fazer commit no repositório.
+- **Sincronização entre aparelhos**: continua de fora, porque precisa de servidor e contas (veja `docs/SINCRONIZACAO.md`).
+
 ## Testes
 
-- `npm test`: 120 testes unitários e de tela (cálculos, filtros, capítulos, catálogo, coordenadas, banco,
+- `npm test`: 139 testes unitários e de tela (cálculos, filtros, capítulos, catálogo, coordenadas, banco,
   migração, backup, offline, páginas).
-- `npm run test:e2e`: 28 testes num navegador de verdade (14 no computador e 14 no celular): todas as páginas,
-  acessibilidade, salvamento depois de recarregar, backup de ida e volta, posição no mapa e uso sem internet.
+- `npm run test:e2e`: 36 testes num navegador de verdade (18 no computador e 18 no celular): todas as páginas,
+  acessibilidade, salvamento depois de recarregar, backup de ida e volta, posição no mapa, Rota de 100%, contador e uso sem internet.
 - No GitHub, o workflow **"gta6-map · verificação"** roda tudo isso em cada pull request.
 
 ## Publicar no GitHub Pages

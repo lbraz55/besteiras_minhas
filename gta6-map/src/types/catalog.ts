@@ -131,6 +131,17 @@ export const activitySchema = z.object({
   reward: z.string().default(''),
   instructions: z.string().default(''),
   tips: z.array(z.string()).default([]),
+  /**
+   * Meta numérica para os 100% (ex.: 50 de 91 assaltos, US$ 100.000 em joias).
+   * Com ela, a ficha mostra um contador e o status é calculado pelo número.
+   */
+  completion: z
+    .object({
+      required: z.number().positive(),
+      total: z.number().positive().optional(),
+      unit: z.enum(['itens', 'dolares']).default('itens'),
+    })
+    .optional(),
   /** Dica de abordagem 100% furtiva: só com informação verificada. */
   stealthTip: z.string().default(''),
   media: z.array(mediaSchema).default([]),
@@ -140,8 +151,8 @@ export const activitySchema = z.object({
 })
 export type Activity = z.infer<typeof activitySchema>
 
-/** Versão do FORMATO do arquivo. Muda só quando a estrutura muda. */
-export const CATALOG_SCHEMA_VERSION = 1
+import { CATALOG_SCHEMA_VERSION } from './catalogVersion'
+export { CATALOG_SCHEMA_VERSION }
 
 export const catalogSchema = z.object({
   schemaVersion: z.literal(CATALOG_SCHEMA_VERSION),

@@ -97,3 +97,17 @@ Fontes: [Sportskeeda](https://www.sportskeeda.com/esports/gta-6-combat-guide-bes
 [gta6.house](https://gta6.house/guides/gta-6-combat-stealth-controls-tips),
 [GameBrief](https://www.gamebrief.net/gta-6/gta-6-stealth-guide),
 [GTABase](https://www.gtabase.com/gta-6/missions/).
+
+## Atualização de 06/12/2026: catálogo ampliado
+
+Pesquisa nova (resumos de busca; páginas completas bloqueadas pela rede deste ambiente, exceto o site da Rockstar):
+
+- ✅ Capítulo 1 com 22 missões e ordem consistente entre fontes (GamesRadar, Duuro, gta6chapters).
+- 🟡 Capítulo 4 com 25 missões na ordem de gta6-help.com; outras listas variam (missões de Jason e Lucia em paralelo).
+- 🟡 **35 requisitos dos 100%** (Push Square, games.gg, GTA Bites…). Divergências: stick-ups (50 de 91 ou 100),
+  notas marcadas (US$ 250.000 ou 100.000), armas (só uma fonte). Confira no menu Progresso do jogo.
+- 🟡 Pontos sem volta: Tourist Trap (cap. 1), Checking Out (cap. 2), Sunset (cap. 4); cap. 3 e 5 divergem.
+- 🟡 Corridas (40 em 6 séries), golfe (2 campos + 3 minigolfes), estandes de tiro, Tesouros de Kenton (7),
+  esconderijos (4 ou 5), Strangers & Freaks (8 contam para o troféu), easter eggs (contagens de 65 a 709 conforme o site).
+- ❌ Dicas de furtividade **por missão**: continuam sem fonte confiável. Só as mecânicas gerais de roubos silenciosos
+  foram registradas (nas fichas de roubos). Use o Editor do catálogo para adicionar as que você testar.

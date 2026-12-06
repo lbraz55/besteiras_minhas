@@ -5,6 +5,7 @@
  */
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo } from 'react'
+import { applyEdit } from '../services/admin/catalogEditor'
 import { db } from '../services/database/db'
 import { effectivePosition, type EffectivePosition } from '../services/map/markersService'
 import { EMPTY_CAMPAIGN } from '../services/progress/campaignService'
@@ -12,7 +13,7 @@ import { toProgressMap, visibleActivities, type ProgressMap } from '../services/
 import { isActivitySpoiler, isChapterSpoiler, unlockedChapterOrder } from '../services/progress/spoilers'
 import { getSettings } from '../services/settings/settingsService'
 import type { Activity, Category, Chapter, Region, Source } from '../types/catalog'
-import type { CustomMarker, UserPosition } from '../types/map'
+import type { CatalogEdit, CustomMarker, UserPosition } from '../types/map'
 import type { CampaignProgress, UserSettings } from '../types/progress'
 
 export interface AppData {
@@ -36,6 +37,8 @@ export interface AppData {
   regionById: ReadonlyMap<string, Region>
   customMarkers: CustomMarker[]
   userPositions: ReadonlyMap<string, UserPosition>
+  /** Correções feitas no editor do catálogo (já aplicadas em allActivities/activities). */
+  catalogEdits: ReadonlyMap<string, CatalogEdit>
   /** Posição usada no mapa (sua ou do catálogo), ou undefined se não houver. */
   positionOf: (activity: Activity) => EffectivePosition | undefined
 }
@@ -43,7 +46,7 @@ export interface AppData {
 /** Retorna undefined enquanto carrega. */
 export function useAppData(): AppData | undefined {
   const raw = useLiveQuery(async () => {
-    const [chapters, categories, regions, sources, allActivities, progressList, campaign, settings, version, customMarkers, userPositions] =
+    const [chapters, categories, regions, sources, allActivities, progressList, campaign, settings, version, customMarkers, userPositions, catalogEdits] =
       await Promise.all([
         db.chapters.orderBy('order').toArray(),
         db.categories.orderBy('order').toArray(),
@@ -56,8 +59,9 @@ export function useAppData(): AppData | undefined {
         db.meta.get('catalogVersion'),
         db.customMarkers.orderBy('createdAt').toArray(),
         db.userPositions.toArray(),
+        db.catalogEdits.toArray(),
       ])
-    return { chapters, categories, regions, sources, allActivities, progressList, campaign, settings, version, customMarkers, userPositions }
+    return { chapters, categories, regions, sources, allActivities, progressList, campaign, settings, version, customMarkers, userPositions, catalogEdits }
   })
 
   return useMemo(() => {
@@ -66,13 +70,15 @@ export function useAppData(): AppData | undefined {
     const unlockedOrder = unlockedChapterOrder(raw.chapters, campaign)
     const protectionOn = raw.settings.spoilerProtection
     const userPositions = new Map(raw.userPositions.map((p) => [p.activityId, p]))
+    const catalogEdits = new Map(raw.catalogEdits.map((e) => [e.activityId, e]))
+    const allActivities = raw.allActivities.map((a) => applyEdit(a, catalogEdits.get(a.id)))
     return {
       chapters: raw.chapters,
       categories: raw.categories,
       regions: raw.regions,
       sources: raw.sources,
-      allActivities: raw.allActivities,
-      activities: visibleActivities(raw.allActivities, raw.settings.showDemo),
+      allActivities,
+      activities: visibleActivities(allActivities, raw.settings.showDemo),
       progress: toProgressMap(raw.progressList),
       campaign,
       settings: raw.settings,
@@ -85,6 +91,7 @@ export function useAppData(): AppData | undefined {
       regionById: new Map(raw.regions.map((r) => [r.id, r])),
       customMarkers: raw.customMarkers,
       userPositions,
+      catalogEdits,
       positionOf: (a) => effectivePosition(a, userPositions),
     }
   }, [raw])

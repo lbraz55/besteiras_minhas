@@ -144,3 +144,14 @@
   color: var(--color-cyan) !important;
   text-decoration: underline !important; /* link reconhecível sem depender da cor */
 }
+
+/* Números da Rota de 100% (ao lado do marcador, sem cobri-lo). */
+.gta-route-number {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-cyan);
+  color: var(--color-bg);
+  font: 700 11px/1 var(--font-sans);
+  box-shadow: 0 0 0 2px var(--color-bg);
+}

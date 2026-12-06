@@ -11,6 +11,8 @@ const ROUTES = [
   { path: '/configuracoes', heading: 'Configurações' },
   { path: '/atividades/ch1-prologue', heading: 'Prologue' },
   { path: '/capitulos/ch1', heading: '1. Just Like Paradise' },
+  { path: '/editor', heading: 'Editor do catálogo' },
+  { path: '/atividades/req-stick-ups', heading: 'Assaltos a lojas (stick-ups)' },
 ]
 
 async function open(page: Page, path: string, heading: string) {
@@ -90,10 +92,22 @@ test('mapa: marcar a posição de uma missão pela ficha', async ({ page }) => {
   const map = page.locator('.leaflet-container')
   await expect(map).toBeVisible()
   const box = (await map.boundingBox())!
-  await map.click({ position: { x: box.width * 0.55, y: box.height * 0.62 } })
-  await expect(page.locator('.gta-marker')).toHaveCount(1)
+  await expect.poll(() => page.locator('.gta-marker').count()).toBeGreaterThan(100)
+  const before = await page.locator('.gta-marker').count()
+  // Procura um ponto do mapa sem marcador nem painel por cima (o mapa tem muitos marcadores).
+  const free = await page.evaluate(({ x, y, width: w, height: h }) => {
+    for (let fy = 0.45; fy < 0.9; fy += 0.03)
+      for (let fx = 0.15; fx < 0.85; fx += 0.03) {
+        const el = document.elementFromPoint(x + w * fx, y + h * fy)
+        if (el instanceof HTMLElement && el.classList.contains('leaflet-container')) return { fx, fy }
+      }
+    return null
+  }, box)
+  expect(free).not.toBeNull()
+  await map.click({ position: { x: box.width * free!.fx, y: box.height * free!.fy } })
+  await expect(page.locator('.gta-marker')).toHaveCount(before + 1)
   await expect(page.getByRole('heading', { name: 'Prologue' })).toBeVisible()
-  await expect(page.getByText(/Quadrante/)).toBeVisible()
+  await expect(page.getByText(/posição aproximada marcada por você/)).toBeVisible()
 })
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
@@ -118,4 +132,21 @@ test('funciona sem internet depois da primeira visita', async ({ page, context }
   await expect(page.getByText('Sem internet.')).toBeVisible()
   await expect(page.locator('.leaflet-tile-loaded').first()).toBeVisible()
   await context.setOffline(false)
+})
+
+test('mapa mostra os locais do mapa oficial e gera a Rota de 100%', async ({ page }) => {
+  await page.goto('/mapa')
+  await expect.poll(() => page.locator('.gta-marker').count()).toBeGreaterThan(100)
+  await page.getByRole('button', { name: 'Rota 100%' }).click()
+  await page.getByRole('button', { name: 'Gerar rota' }).click()
+  await expect(page.getByText(/parada\(s\) na rota/)).toBeVisible()
+  await expect.poll(() => page.locator('.gta-route-number').count()).toBeGreaterThan(5)
+})
+
+test('contador dos 100% muda o status sozinho', async ({ page }) => {
+  await page.goto('/atividades/req-playlists')
+  await page.getByRole('button', { name: 'Aumentar 1' }).click()
+  await expect(page.getByRole('radio', { name: 'Em andamento' })).toBeChecked()
+  await page.getByRole('button', { name: 'Aumentar 1' }).click()
+  await expect(page.getByRole('radio', { name: 'Concluída' })).toBeChecked()
 })

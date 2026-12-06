@@ -37,3 +37,25 @@ describe('progresso das atividades', () => {
     await expect(setActivityStatus(db, 'nao-existe', 'concluida')).rejects.toThrow('Atividade inexistente')
   })
 })
+
+describe('contador das metas dos 100%', () => {
+  it('ajusta o status pelo número', async () => {
+    const { setActivityCount, statusForCount } = await import('./activityProgressService')
+    expect(statusForCount(0, 50)).toBe('pendente')
+    expect(statusForCount(10, 50)).toBe('em_andamento')
+    expect(statusForCount(50, 50)).toBe('concluida')
+    const { activity } = await import('../../test/fixtures')
+    await installCatalog(db, smallCatalog({ catalogVersion: 'v-meta', activities: [activity({ id: 'meta', completion: { required: 3, unit: 'itens' } })] }))
+    await setActivityCount(db, 'meta', 2)
+    expect(await db.progress.get('meta')).toMatchObject({ count: 2, status: 'em_andamento' })
+    await setActivityCount(db, 'meta', 3)
+    expect(await db.progress.get('meta')).toMatchObject({ count: 3, status: 'concluida' })
+    await setActivityCount(db, 'meta', -5)
+    expect(await db.progress.get('meta')).toMatchObject({ count: 0, status: 'pendente' })
+  })
+
+  it('recusa contador em atividade sem meta', async () => {
+    const { setActivityCount } = await import('./activityProgressService')
+    await expect(setActivityCount(db, 'm1', 2)).rejects.toThrow('meta numérica')
+  })
+})

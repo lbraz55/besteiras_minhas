@@ -1,5 +1,10 @@
 # Como editar o catálogo
 
+> **Jeito mais fácil:** use o **Editor do catálogo** dentro do app (Configurações → Editor do catálogo). Corrija o que
+> precisar, marque posições no mapa, clique em **Exportar catalog.json** e substitua o arquivo
+> `src/data/catalog/catalog.json` por ele (o editor já muda a versão). Depois rode `npm test` e faça o commit.
+> O passo a passo abaixo é para editar o arquivo à mão.
+
 O catálogo fica em **`src/data/catalog/catalog.json`**. Nesta fase ele faz o papel de painel administrativo:
 qualquer mudança passa por um commit no GitHub, que é onde está a proteção, porque só quem tem acesso ao
 repositório consegue alterar. Um painel com login exige um servidor e fica para uma fase futura.
@@ -41,3 +46,10 @@ repositório consegue alterar. Um painel com login exige um servidor e fica para
 ```
 
 (Mostro só os campos alterados. No arquivo, mantenha os outros campos do registro.)
+
+## Campos novos
+
+- `completion`: meta para os 100%, por exemplo `{ "required": 50, "total": 91, "unit": "itens" }` ou
+  `{ "required": 100000, "unit": "dolares" }`. Com ele, a ficha mostra um contador e o status é calculado pelo número.
+- `regionId`: um dos 5 condados (`condado-lummox`, `condado-kelly`, `condado-leonard`, `condado-vice-dale`, `condado-mariana`).
+- `position`: `{ "x": 0..1, "y": 0..1, "accuracy": "exata" | "aproximada" | "desconhecida" }`, relativo à imagem do pôster.

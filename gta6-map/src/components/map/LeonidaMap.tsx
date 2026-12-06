@@ -5,7 +5,7 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo } from 'react'
-import { MapContainer, Marker, TileLayer, ZoomControl, useMap, useMapEvents } from 'react-leaflet'
+import { MapContainer, Marker, Polyline, TileLayer, ZoomControl, useMap, useMapEvents } from 'react-leaflet'
 import { fromLatLng, imageBounds, toLatLng } from '../../services/map/coordinates'
 import { LEONIDA_MAP, LEONIDA_TILE_URL } from '../../services/map/leonidaMap'
 import type { NormalizedPoint } from '../../types/map'
@@ -31,6 +31,8 @@ interface Props {
   /** Quando muda, o mapa voa até o ponto. */
   focus: { point: NormalizedPoint; seq: number } | null
   picking: boolean
+  /** Rota de 100%: pontos na ordem a seguir (desenha linha e números). */
+  route?: NormalizedPoint[]
   /** Avisa a área visível (normalizada) e o zoom sempre que o mapa para de mexer. */
   onViewChange?: (view: MapView) => void
 }
@@ -55,6 +57,21 @@ function iconFor(html: string, selected: boolean, isPin: boolean): L.DivIcon {
       iconAnchor: isPin ? [size / 2, size * 0.92] : [size / 2, size / 2],
     })
     iconCache.set(cacheKey, icon)
+  }
+  return icon
+}
+
+const routeIcons = new Map<number, L.DivIcon>()
+function routeIcon(n: number): L.DivIcon {
+  let icon = routeIcons.get(n)
+  if (!icon) {
+    icon = L.divIcon({
+      html: `<span>${n}</span>`,
+      className: 'gta-route-number',
+      iconSize: [20, 20],
+      iconAnchor: [-6, 24],
+    })
+    routeIcons.set(n, icon)
   }
   return icon
 }
@@ -96,7 +113,7 @@ function FocusController({ focus }: { focus: Props['focus'] }) {
   return null
 }
 
-export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, focus, picking, onViewChange }: Props) {
+export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, focus, picking, onViewChange, route }: Props) {
   const padded = useMemo(() => L.latLngBounds(bounds).pad(0.15), [])
 
   return (
@@ -129,6 +146,22 @@ export function LeonidaMap({ markers, selectedKey, onSelect, onMapClick, mode, f
         <ClickHandler onMapClick={onMapClick} />
         <FocusController focus={focus} />
         <ViewReporter onViewChange={onViewChange} />
+        {route && route.length > 1 && (
+          <Polyline
+            positions={route.map((p) => toLatLng(p, LEONIDA_MAP))}
+            pathOptions={{ color: '#36bbd0', weight: 3, dashArray: '6 6', opacity: 0.9 }}
+          />
+        )}
+        {route?.map((p, i) => (
+          <Marker
+            key={`rota-${i}`}
+            position={toLatLng(p, LEONIDA_MAP)}
+            icon={routeIcon(i + 1)}
+            interactive={false}
+            keyboard={false}
+            zIndexOffset={2000}
+          />
+        ))}
         {markers.map((m) => (
           <Marker
             key={m.key}
