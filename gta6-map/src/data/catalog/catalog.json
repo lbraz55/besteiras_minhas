@@ -1,0 +1,1955 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.12.05-1",
+  "updatedAt": "2026-12-05",
+  "sources": [
+    {
+      "id": "rockstar-vi-downloads",
+      "title": "Grand Theft Auto VI: Downloads (Leonida Map & Cover Art Poster)",
+      "url": "https://www.rockstargames.com/VI/downloads",
+      "publisher": "Rockstar Games",
+      "accessedAt": "2026-12-05",
+      "official": true
+    },
+    {
+      "id": "rockstar-fan-policy",
+      "title": "Política sobre a publicação de material de propriedade da Rockstar Games",
+      "url": "https://support.rockstargames.com/pt-BR/articles/7bNaeoMFTV0iUDGhStTXvz",
+      "publisher": "Rockstar Games",
+      "accessedAt": "2026-12-05",
+      "official": true
+    },
+    {
+      "id": "gamesradar-missions",
+      "title": "Every GTA 6 mission and chapter",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-mission-list/",
+      "publisher": "GamesRadar+",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "g2a-missions",
+      "title": "GTA 6 mission list: all 91 story missions, chapters and missables",
+      "url": "https://www.g2a.com/news/gta-6-news/gta-6-mission-and-chapter-list/",
+      "publisher": "G2A News",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "gamerant-chapters",
+      "title": "GTA 6: All Main Story Missions & Chapters List",
+      "url": "https://gamerant.com/gta-6-main-story-missions-chapters-list/",
+      "publisher": "Game Rant",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "pushsquare-chapters",
+      "title": "GTA 6: Chapters & Story Missions",
+      "url": "https://www.pushsquare.com/guides/gta-6-chapters-and-story-missions",
+      "publisher": "Push Square",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "gtabase-missions",
+      "title": "GTA 6 Missions List: Story Mode Guide & Walkthrough",
+      "url": "https://www.gtabase.com/gta-6/missions/",
+      "publisher": "GTABase",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "dexerto-missions",
+      "title": "All GTA 6 missions and chapters: Full list",
+      "url": "https://www.dexerto.com/wikis/gta-6/mission-list/",
+      "publisher": "Dexerto",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "gta6chapters-ch1",
+      "title": "GTA 6 Chapter 1 Mission List: All 22 Missions in Order",
+      "url": "https://gta6chapters.org/chapter-1",
+      "publisher": "gta6chapters.org",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "vicechecklist-ch1",
+      "title": "Chapter 1: Just Like Paradise - GTA 6 Missions",
+      "url": "https://vicechecklist.com/missions/chapter-1/",
+      "publisher": "Vice Checklist",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "duuro-ch2",
+      "title": "GTA 6 Chapter 2 Mission List: All 11 Missions",
+      "url": "https://duuro.net/blog/gta-6-chapter-2-mission-list",
+      "publisher": "Duuro Plays",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "allthings-map",
+      "title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District",
+      "url": "https://allthings.how/gta-6-map-leonida-official/",
+      "publisher": "allthings.how",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "id": "mobalytics-map",
+      "title": "GTA 6 Interactive Map - All 6 Regions of Leonida",
+      "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-interactive-map",
+      "publisher": "Mobalytics",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "regions": [
+    {
+      "id": "vice-city",
+      "name": "Vice City",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    },
+    {
+      "id": "leonida-keys",
+      "name": "Leonida Keys",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    },
+    {
+      "id": "grassrivers",
+      "name": "Grassrivers",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    },
+    {
+      "id": "port-gellhorn",
+      "name": "Port Gellhorn",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    },
+    {
+      "id": "ambrosia",
+      "name": "Ambrosia",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    },
+    {
+      "id": "mount-kalaga",
+      "name": "Mount Kalaga National Park",
+      "verification": "confirmada",
+      "sourceIds": [
+        "mobalytics-map",
+        "allthings-map"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "order": 1,
+      "title": "Just Like Paradise",
+      "titlePt": "Como no paraíso",
+      "regionIds": [
+        "leonida-keys"
+      ],
+      "expectedMainMissions": 22,
+      "notes": "Contagem de missões principais diverge entre fontes (21, 22 ou 24).",
+      "summary": "",
+      "verification": "confirmada",
+      "sourceIds": [
+        "gamesradar-missions",
+        "gamerant-chapters",
+        "pushsquare-chapters",
+        "g2a-missions"
+      ]
+    },
+    {
+      "id": "ch2",
+      "order": 2,
+      "title": "Paradise Lost",
+      "titlePt": "Paraíso perdido",
+      "regionIds": [
+        "port-gellhorn"
+      ],
+      "expectedMainMissions": 11,
+      "notes": "A maioria das fontes conta 11 missões obrigatórias; algumas listas incluem opcionais e chegam a 13 ou 18.",
+      "summary": "",
+      "verification": "confirmada",
+      "sourceIds": [
+        "gamesradar-missions",
+        "gamerant-chapters",
+        "pushsquare-chapters",
+        "g2a-missions"
+      ]
+    },
+    {
+      "id": "ch3",
+      "order": 3,
+      "title": "Tits Ass Drug Money",
+      "titlePt": "Peito, bunda e dinheiro de droga",
+      "regionIds": [],
+      "expectedMainMissions": 26,
+      "notes": "26 missões principais + 1 opcional na lista mais completa encontrada.",
+      "summary": "",
+      "verification": "confirmada",
+      "sourceIds": [
+        "gamesradar-missions",
+        "gamerant-chapters",
+        "pushsquare-chapters",
+        "g2a-missions"
+      ]
+    },
+    {
+      "id": "ch4",
+      "order": 4,
+      "title": "Vice City, Baby",
+      "titlePt": "Vice City, meu bem",
+      "regionIds": [
+        "vice-city"
+      ],
+      "expectedMainMissions": 25,
+      "notes": "Lista incompleta: as fontes divergem na ordem e algumas escondem nomes para evitar spoilers.",
+      "summary": "",
+      "verification": "confirmada",
+      "sourceIds": [
+        "gamesradar-missions",
+        "gamerant-chapters",
+        "pushsquare-chapters",
+        "g2a-missions"
+      ]
+    },
+    {
+      "id": "ch5",
+      "order": 5,
+      "title": "Top of the World, Ma",
+      "titlePt": "No topo do mundo, mãe",
+      "regionIds": [
+        "vice-city"
+      ],
+      "expectedMainMissions": 7,
+      "notes": "Ordem de \"VC Baby\" e \"Doggie Bag\" diverge entre fontes. O nome da missão final é omitido por algumas fontes.",
+      "summary": "",
+      "verification": "confirmada",
+      "sourceIds": [
+        "gamesradar-missions",
+        "gamerant-chapters",
+        "pushsquare-chapters",
+        "g2a-missions"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "missoes",
+      "name": "Missões",
+      "order": 1,
+      "subcategories": [
+        {
+          "id": "principal",
+          "name": "Principal"
+        },
+        {
+          "id": "secundaria",
+          "name": "Secundária / opcional"
+        }
+      ]
+    },
+    {
+      "id": "easter-eggs",
+      "name": "Easter eggs e mistérios",
+      "order": 2,
+      "subcategories": []
+    },
+    {
+      "id": "roubos",
+      "name": "Roubos e atividades criminosas",
+      "order": 3,
+      "subcategories": []
+    },
+    {
+      "id": "exploracao",
+      "name": "Exploração e pontos de interesse",
+      "order": 4,
+      "subcategories": []
+    },
+    {
+      "id": "colecionaveis",
+      "name": "Colecionáveis",
+      "order": 5,
+      "subcategories": []
+    },
+    {
+      "id": "desafios",
+      "name": "Atividades e desafios",
+      "order": 6,
+      "subcategories": []
+    }
+  ],
+  "activities": [
+    {
+      "id": "ch1-prologue",
+      "name": "Prologue",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 1
+    },
+    {
+      "id": "ch1-gone-fishing",
+      "name": "Gone Fishing",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 2
+    },
+    {
+      "id": "ch1-gear-up",
+      "name": "Gear Up",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 3
+    },
+    {
+      "id": "ch1-just-a-scratch",
+      "name": "Just a Scratch",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 4
+    },
+    {
+      "id": "ch1-lab-fees",
+      "name": "Lab Fees",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 5
+    },
+    {
+      "id": "ch1-unwanted-attention",
+      "name": "Unwanted Attention",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-pipework",
+      "name": "Pipework",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-hey-arnold",
+      "name": "Hey Arnold!",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-island-dreams",
+      "name": "Island Dreams",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-feng-shui",
+      "name": "Feng Shui",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-coming-home",
+      "name": "Coming Home",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 11
+    },
+    {
+      "id": "ch1-tourist-trap",
+      "name": "Tourist Trap",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [
+        "Fontes indicam que Tourist Trap, Home Sweet Home e Discharge Time acontecem em sequência, sem exploração livre entre elas. Termine o que quiser fazer no capítulo antes de começar Tourist Trap."
+      ],
+      "tips": [],
+      "orderInChapter": 20
+    },
+    {
+      "id": "ch1-home-sweet-home",
+      "name": "Home Sweet Home",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 21
+    },
+    {
+      "id": "ch1-discharge-time",
+      "name": "Discharge Time",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 22
+    },
+    {
+      "id": "ch1-get-shirleys-rum",
+      "name": "Get Shirley's Rum",
+      "categoryId": "missoes",
+      "subcategoryId": "secundaria",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "nao_confirmada",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch1-steal-the-scooter",
+      "name": "Steal the Scooter",
+      "categoryId": "missoes",
+      "subcategoryId": "secundaria",
+      "chapterIds": [
+        "ch1"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "nao_confirmada",
+      "sourceIds": [
+        "gta6chapters-ch1",
+        "vicechecklist-ch1",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch2-whats-in-the-bag",
+      "name": "What's in the Bag?",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 1
+    },
+    {
+      "id": "ch2-ambulance-chaser",
+      "name": "Ambulance Chaser",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 2
+    },
+    {
+      "id": "ch2-just-moved-in",
+      "name": "Just Moved In",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 3
+    },
+    {
+      "id": "ch2-girls-trip",
+      "name": "Girls' Trip",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 4
+    },
+    {
+      "id": "ch2-moses",
+      "name": "Moses",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 5
+    },
+    {
+      "id": "ch2-daily-driver",
+      "name": "Daily Driver",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 6
+    },
+    {
+      "id": "ch2-slam-dunk",
+      "name": "Slam Dunk",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 7
+    },
+    {
+      "id": "ch2-breakfast-run",
+      "name": "Breakfast Run",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 8
+    },
+    {
+      "id": "ch2-coffee-break",
+      "name": "Coffee Break",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 9
+    },
+    {
+      "id": "ch2-afternoon-delight",
+      "name": "Afternoon Delight",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 10
+    },
+    {
+      "id": "ch2-checking-out",
+      "name": "Checking Out",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "duuro-ch2",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [
+        "Fontes indicam que esta missão é um ponto sem volta do capítulo."
+      ],
+      "tips": [],
+      "orderInChapter": 11
+    },
+    {
+      "id": "ch2-thrillbillies",
+      "name": "Thrillbillies",
+      "categoryId": "missoes",
+      "subcategoryId": "secundaria",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch2-twist-wrist-smash-grab",
+      "name": "Twist Wrist, Smash, Grab",
+      "categoryId": "missoes",
+      "subcategoryId": "secundaria",
+      "chapterIds": [
+        "ch2"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch3-welcome-to-vice-city",
+      "name": "Welcome to Vice City",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 1
+    },
+    {
+      "id": "ch3-dealers-choice",
+      "name": "Dealer's Choice",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 2
+    },
+    {
+      "id": "ch3-meet-the-heders",
+      "name": "Meet the Heders",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 3
+    },
+    {
+      "id": "ch3-dubious-provenance",
+      "name": "Dubious Provenance",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 4
+    },
+    {
+      "id": "ch3-mami-knows-best",
+      "name": "Mami Knows Best",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 5
+    },
+    {
+      "id": "ch3-south-leonida-real-estate",
+      "name": "South Leonida Real Estate",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 6
+    },
+    {
+      "id": "ch3-tyrone",
+      "name": "Tyrone",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 7
+    },
+    {
+      "id": "ch3-here-kitty-kitty",
+      "name": "Here, Kitty Kitty",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 8
+    },
+    {
+      "id": "ch3-car-service",
+      "name": "Car Service",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 9
+    },
+    {
+      "id": "ch3-top-billing",
+      "name": "Top Billing",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 10
+    },
+    {
+      "id": "ch3-boobie-time",
+      "name": "Boobie Time",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 11
+    },
+    {
+      "id": "ch3-first-impressions",
+      "name": "First Impressions",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 12
+    },
+    {
+      "id": "ch3-caught-slipping",
+      "name": "Caught Slipping",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 13
+    },
+    {
+      "id": "ch3-crosstown-traffic",
+      "name": "Crosstown Traffic",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 14
+    },
+    {
+      "id": "ch3-credit-check",
+      "name": "Credit Check",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 15
+    },
+    {
+      "id": "ch3-steal-the-zorrusso-for-randy",
+      "name": "Steal the Zorrusso For Randy",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 16
+    },
+    {
+      "id": "ch3-sinfrontera-national-bank",
+      "name": "Sinfrontera National Bank",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 17
+    },
+    {
+      "id": "ch3-security-expert",
+      "name": "Security Expert",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 18
+    },
+    {
+      "id": "ch3-ride-or-die",
+      "name": "Ride or Die",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 19
+    },
+    {
+      "id": "ch3-company-property",
+      "name": "Company Property",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 20
+    },
+    {
+      "id": "ch3-the-missing-link",
+      "name": "The Missing Link",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 21
+    },
+    {
+      "id": "ch3-safe-word",
+      "name": "Safe Word",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 22
+    },
+    {
+      "id": "ch3-cooties",
+      "name": "Cooties",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 23
+    },
+    {
+      "id": "ch3-bricked-up",
+      "name": "Bricked Up",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 24
+    },
+    {
+      "id": "ch3-hidden-charges",
+      "name": "Hidden Charges",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 25
+    },
+    {
+      "id": "ch3-the-cartel-heist",
+      "name": "The Cartel Heist",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "g2a-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 26
+    },
+    {
+      "id": "ch3-kitty-litter-labs",
+      "name": "Kitty Litter Labs",
+      "categoryId": "missoes",
+      "subcategoryId": "secundaria",
+      "chapterIds": [
+        "ch3"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-ocean-beach",
+      "name": "Ocean Beach",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-another-life",
+      "name": "Another Life",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-company-cars",
+      "name": "Company Cars",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-lawyer-up",
+      "name": "Lawyer Up",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-party-hard",
+      "name": "Party Hard",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-headliners",
+      "name": "Headliners",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-close-surveillance",
+      "name": "Close Surveillance",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-delivery-method",
+      "name": "Delivery Method",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-team-building",
+      "name": "Team Building",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-fully-catered",
+      "name": "Fully Catered",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-vcia-takedown",
+      "name": "VCIA Takedown",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch4-sunset",
+      "name": "Sunset",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch4"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch5-bird-in-the-hand",
+      "name": "Bird in the Hand",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 1
+    },
+    {
+      "id": "ch5-taking-liberties",
+      "name": "Taking Liberties",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 2
+    },
+    {
+      "id": "ch5-vc-baby",
+      "name": "VC Baby",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch5-doggie-bag",
+      "name": "Doggie Bag",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": []
+    },
+    {
+      "id": "ch5-operation-savage-glory",
+      "name": "Operation Savage Glory",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 5
+    },
+    {
+      "id": "ch5-protective-custody",
+      "name": "Protective Custody",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [],
+      "tips": [],
+      "orderInChapter": 6
+    },
+    {
+      "id": "ch5-the-end-of-the-road",
+      "name": "The End of the Road",
+      "categoryId": "missoes",
+      "subcategoryId": "principal",
+      "chapterIds": [
+        "ch5"
+      ],
+      "availability": {
+        "kind": "exclusiva"
+      },
+      "verification": "em_verificacao",
+      "sourceIds": [
+        "gtabase-missions",
+        "dexerto-missions",
+        "gamesradar-missions"
+      ],
+      "updatedAt": "2026-12-05",
+      "warnings": [
+        "Missão final do modo história segundo as fontes."
+      ],
+      "tips": [],
+      "orderInChapter": 7
+    },
+    {
+      "id": "demo-exemplo-de-easter-egg",
+      "name": "Exemplo de easter egg",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "easter-eggs",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "demo-exemplo-de-roubo",
+      "name": "Exemplo de roubo",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "roubos",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "demo-exemplo-de-ponto-de-interesse",
+      "name": "Exemplo de ponto de interesse",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "exploracao",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "demo-exemplo-de-colecion-vel-a",
+      "name": "Exemplo de colecionável A",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "colecionaveis",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "demo-exemplo-de-colecion-vel-b",
+      "name": "Exemplo de colecionável B",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "colecionaveis",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "demo-exemplo-de-desafio",
+      "name": "Exemplo de desafio",
+      "description": "Registro de DEMONSTRAÇÃO para testar o app. Não existe no jogo.",
+      "categoryId": "desafios",
+      "chapterIds": [],
+      "availability": {
+        "kind": "independente"
+      },
+      "verification": "demo",
+      "sourceIds": [],
+      "updatedAt": "2026-12-05"
+    }
+  ]
+}

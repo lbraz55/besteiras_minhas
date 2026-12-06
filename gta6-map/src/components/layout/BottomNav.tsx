@@ -36,7 +36,9 @@ export function BottomNav() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const moreIsActive = MOBILE_MORE.some((item: NavItem) => item.path === location.pathname)
+  const moreIsActive = MOBILE_MORE.some(
+    (item: NavItem) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`),
+  )
 
   return (
     <div className="md:hidden">

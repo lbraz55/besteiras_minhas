@@ -32,7 +32,7 @@
   /* Estados (usados com ícone + texto, nunca só a cor) */
   --color-ok: #4cc38a;
   --color-warn: #e6a23c;
-  --color-danger: #e5566b;
+  --color-danger: #f27a8b; /* 5,6:1 nos painéis (o #e5566b anterior tinha só 4,1:1) */
 
   /* Tipografia */
   --font-display: 'Oswald', 'Bebas Neue', system-ui, sans-serif;
@@ -94,4 +94,53 @@
     background: linear-gradient(90deg, var(--color-pink), var(--color-gold) 50%, var(--color-cyan));
     border-radius: 2px;
   }
+}
+
+/* ---------- Mapa (Leaflet) ---------- */
+.leaflet-container {
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+}
+
+/* Modo "Exploração": mesmo mapa, mais escuro e sem cor, para os marcadores se destacarem. */
+.map-explore .leaflet-tile-pane {
+  filter: saturate(0.2) brightness(0.45) contrast(1.15);
+}
+
+.map-picking .leaflet-container {
+  cursor: crosshair;
+}
+
+.gta-marker {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
+}
+
+.gta-marker--selected {
+  filter: drop-shadow(0 0 6px var(--color-cyan)) drop-shadow(0 0 2px var(--color-cyan));
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--color-panel);
+  color: var(--color-text);
+  border-color: var(--color-line);
+}
+
+.leaflet-control-attribution {
+  background: rgb(17 19 24 / 0.8) !important;
+  color: var(--color-muted) !important;
+  font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-cyan) !important;
+  text-decoration: underline !important; /* link reconhecível sem depender da cor */
 }

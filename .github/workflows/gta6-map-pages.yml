@@ -1,0 +1,52 @@
+# Publicação do GTA VI Interactive Map no GitHub Pages.
+# SÓ roda quando você manda (aba Actions → "gta6-map · publicar" → Run workflow).
+# Antes, ative o Pages: Settings → Pages → Source: "GitHub Actions".
+# Atenção: o site publicado fica PÚBLICO, mesmo com o repositório privado.
+name: gta6-map · publicar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gta6-map
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gta6-map/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Build para a subpasta do Pages
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      # O Pages não conhece as rotas do app (/mapa, /capitulos…): o 404 devolve o app.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: gta6-map/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
