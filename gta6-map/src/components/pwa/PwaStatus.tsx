@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useOnlineStatus } from '../../hooks/useOnlineStatus'
 
@@ -16,6 +17,13 @@ export function PwaStatus() {
     offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegisterSW()
+
+  // O aviso "pronto para offline" é só informativo: some sozinho para não cobrir o mapa.
+  useEffect(() => {
+    if (!offlineReady) return
+    const timer = setTimeout(() => setOfflineReady(false), 6000)
+    return () => clearTimeout(timer)
+  }, [offlineReady, setOfflineReady])
 
   return (
     <div className="pointer-events-none fixed inset-x-2 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[1100] flex flex-col items-center gap-2 md:bottom-4 md:left-auto md:right-4 md:items-end">

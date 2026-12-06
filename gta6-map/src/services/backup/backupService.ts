@@ -20,6 +20,7 @@ const progressSchema = z.object({
   status: statusSchema,
   favorite: z.boolean(),
   note: z.string(),
+  count: z.number().int().nonnegative().optional(),
   updatedAt: iso,
   completedAt: iso.optional(),
 })
@@ -66,6 +67,21 @@ const customMarkerSchema = z.object({
   createdAt: iso,
   updatedAt: iso,
 })
+const catalogEditSchema = z.object({
+  activityId: z.string().min(1),
+  changes: z.object({
+    name: z.string().optional(),
+    description: z.string().optional(),
+    instructions: z.string().optional(),
+    stealthTip: z.string().optional(),
+    tips: z.array(z.string()).optional(),
+    reward: z.string().optional(),
+    verification: z.enum(['confirmada', 'em_verificacao', 'nao_confirmada', 'demo']).optional(),
+    regionId: z.string().optional(),
+    missable: z.boolean().optional(),
+  }),
+  updatedAt: iso,
+})
 const userPositionSchema = z.object({ activityId: z.string().min(1), x: coord, y: coord, updatedAt: iso })
 
 export const backupSchema = z.object({
@@ -81,6 +97,8 @@ export const backupSchema = z.object({
     settings: settingsSchema.nullable(),
     customMarkers: z.array(customMarkerSchema),
     userPositions: z.array(userPositionSchema),
+    // Opcional: backups antigos não têm este campo.
+    catalogEdits: z.array(catalogEditSchema).default([]),
   }),
 })
 export type BackupFile = z.infer<typeof backupSchema>
@@ -95,7 +113,7 @@ export class BackupError extends Error {
 export async function exportBackup(db: GtaMapDatabase, appVersion: string): Promise<BackupFile> {
   return db.transaction(
     'r',
-    [db.progress, db.campaign, db.history, db.settings, db.customMarkers, db.userPositions, db.meta],
+    [db.progress, db.campaign, db.history, db.settings, db.customMarkers, db.userPositions, db.catalogEdits, db.meta],
     async () => ({
       format: BACKUP_FORMAT,
       formatVersion: BACKUP_FORMAT_VERSION,
@@ -109,6 +127,7 @@ export async function exportBackup(db: GtaMapDatabase, appVersion: string): Prom
         settings: (await db.settings.get('settings')) ?? null,
         customMarkers: await db.customMarkers.toArray(),
         userPositions: await db.userPositions.toArray(),
+        catalogEdits: await db.catalogEdits.toArray(),
       },
     }),
   )
@@ -181,7 +200,7 @@ export async function summarizeBackup(db: GtaMapDatabase, backup: BackupFile): P
  * resto do app, para não perder nada.
  */
 export async function restoreBackup(db: GtaMapDatabase, backup: BackupFile): Promise<void> {
-  await db.transaction('rw', [db.progress, db.campaign, db.history, db.settings, db.customMarkers, db.userPositions], async () => {
+  await db.transaction('rw', [db.progress, db.campaign, db.history, db.settings, db.customMarkers, db.userPositions, db.catalogEdits], async () => {
     await Promise.all([
       db.progress.clear(),
       db.campaign.clear(),
@@ -189,6 +208,7 @@ export async function restoreBackup(db: GtaMapDatabase, backup: BackupFile): Pro
       db.settings.clear(),
       db.customMarkers.clear(),
       db.userPositions.clear(),
+      db.catalogEdits.clear(),
     ])
     const d = backup.data
     await db.progress.bulkPut(d.progress)
@@ -198,5 +218,6 @@ export async function restoreBackup(db: GtaMapDatabase, backup: BackupFile): Pro
     if (d.settings) await db.settings.put(d.settings)
     await db.customMarkers.bulkPut(d.customMarkers)
     await db.userPositions.bulkPut(d.userPositions)
+    await db.catalogEdits.bulkPut(d.catalogEdits)
   })
 }

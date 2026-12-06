@@ -7,11 +7,11 @@
  * Tabelas do CATÁLOGO (podem ser substituídas por uma versão nova):
  *   sources, regions, chapters, categories, activities, meta
  * Tabelas PESSOAIS (nunca apagadas ao atualizar o catálogo):
- *   progress, campaign, history, settings, customMarkers, userPositions
+ *   progress, campaign, history, settings, customMarkers, userPositions, catalogEdits
  */
 import Dexie, { type EntityTable } from 'dexie'
 import type { Activity, Category, Chapter, Region, Source } from '../../types/catalog'
-import type { CustomMarker, UserPosition } from '../../types/map'
+import type { CatalogEdit, CustomMarker, UserPosition } from '../../types/map'
 import type { ActivityProgress, CampaignProgress, HistoryEntry, UserSettings } from '../../types/progress'
 
 /** Informações sobre o catálogo instalado (versão, data). */
@@ -34,6 +34,7 @@ export class GtaMapDatabase extends Dexie {
   settings!: EntityTable<UserSettings, 'id'>
   customMarkers!: EntityTable<CustomMarker, 'id'>
   userPositions!: EntityTable<UserPosition, 'activityId'>
+  catalogEdits!: EntityTable<CatalogEdit, 'activityId'>
 
   constructor(name = 'gta6-map') {
     super(name)
@@ -61,6 +62,11 @@ export class GtaMapDatabase extends Dexie {
     this.version(2).stores({
       customMarkers: 'id, createdAt',
       userPositions: 'activityId',
+    })
+
+    // Versão 3: correções feitas no editor do catálogo.
+    this.version(3).stores({
+      catalogEdits: 'activityId',
     })
   }
 }

@@ -83,3 +83,37 @@ describe('instalação e atualização do catálogo', () => {
     expect((await db.meta.get('catalogVersion'))?.value).toBe('v1')
   })
 })
+
+describe('conteúdo do catálogo real', () => {
+  const catalog = parseCatalog(realCatalog)
+  it('capítulos 1 e 4 completos, com ordem sem repetição', () => {
+    for (const [id, n] of [['ch1', 22], ['ch4', 25]] as const) {
+      const main = catalog.activities.filter((a) => a.chapterIds.includes(id) && a.subcategoryId === 'principal')
+      expect(main).toHaveLength(n)
+      const orders = main.map((a) => a.orderInChapter)
+      expect(new Set(orders).size).toBe(n)
+    }
+  })
+
+  it('os 5 condados do mapa oficial são as regiões', () => {
+    expect(catalog.regions.map((r) => r.name)).toEqual(['Lummox County', 'Kelly County', 'Leonard County', 'Vice-Dale County', 'Mariana County'])
+  })
+
+  it('toda posição está dentro do mapa e todo local do pôster tem posição', () => {
+    for (const a of catalog.activities) if (a.position) {
+      expect(a.position.x).toBeGreaterThan(0); expect(a.position.x).toBeLessThan(1)
+      expect(a.position.y).toBeGreaterThan(0); expect(a.position.y).toBeLessThan(1)
+    }
+    expect(catalog.activities.filter((a) => a.id.startsWith('local-')).every((a) => a.position && a.regionId)).toBe(true)
+  })
+
+  it('metas dos 100% têm meta positiva e não maior que o total', () => {
+    const metas = catalog.activities.filter((a) => a.completion)
+    expect(metas.length).toBeGreaterThanOrEqual(34)
+    for (const a of metas) if (a.completion!.total) expect(a.completion!.required).toBeLessThanOrEqual(a.completion!.total)
+  })
+
+  it('nenhum registro real fica sem fonte', () => {
+    expect(catalog.activities.filter((a) => a.verification !== 'demo' && a.sourceIds.length === 0).map((a) => a.id)).toEqual([])
+  })
+})

@@ -40,3 +40,20 @@ export interface UserPosition {
   y: number
   updatedAt: string
 }
+
+/** Correção que você fez numa atividade pelo editor do catálogo (fica só no aparelho até exportar). */
+export interface CatalogEdit {
+  activityId: string
+  changes: {
+    name?: string
+    description?: string
+    instructions?: string
+    stealthTip?: string
+    tips?: string[]
+    reward?: string
+    verification?: 'confirmada' | 'em_verificacao' | 'nao_confirmada' | 'demo'
+    regionId?: string
+    missable?: boolean
+  }
+  updatedAt: string
+}

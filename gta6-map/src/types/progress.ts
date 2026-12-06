@@ -21,6 +21,8 @@ export interface ActivityProgress {
   favorite: boolean
   /** Anotação pessoal livre. */
   note: string
+  /** Contador para atividades com meta numérica (ex.: 37 de 50 assaltos). */
+  count?: number
   updatedAt: string // ISO 8601
   completedAt?: string // ISO 8601
 }

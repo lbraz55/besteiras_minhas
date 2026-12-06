@@ -5,6 +5,7 @@ import { ChapterDetailPage } from '../pages/ChapterDetailPage'
 import { ChaptersPage } from '../pages/ChaptersPage'
 import { CollectiblesPage } from '../pages/CollectiblesPage'
 import { DashboardPage } from '../pages/DashboardPage'
+import { EditorPage } from '../pages/EditorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SettingsPage } from '../pages/SettingsPage'
 import { StatsPage } from '../pages/StatsPage'
@@ -29,6 +30,7 @@ export const routes: RouteObject[] = [
       { path: 'colecionaveis', element: <CollectiblesPage /> },
       { path: 'estatisticas', element: <StatsPage /> },
       { path: 'configuracoes', element: <SettingsPage /> },
+      { path: 'editor', element: <EditorPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

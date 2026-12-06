@@ -35,3 +35,10 @@ A grade impressa no pôster (colunas 1–9, linhas A–M) tem células de 600 px
 x = 187 + 600·k e as horizontais em y = 47 + 600·k, recortadas pela moldura (x 198–5577, y 198–7701).
 Esses valores foram medidos nos pixels da imagem e conferidos com três pontos de controle
 (`src/data/maps/leonida.json`), que são testados automaticamente.
+
+## Locais lidos no mapa
+
+Os 131 locais do catálogo com ID `local-*` (cidades, bairros, ilhas, baías, parques e pontos de interesse) foram lidos
+no pôster: nome conforme impresso e posição no centro do rótulo (por isso `accuracy: "aproximada"`). As posições
+foram conferidas com OCR (Tesseract) e com sobreposição visual no pôster. O condado de cada local foi estimado pela
+posição em relação aos rótulos de condado do pôster.

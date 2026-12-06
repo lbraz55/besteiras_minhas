@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { BackupSection } from '../components/settings/BackupSection'
 import { OfflineSection } from '../components/settings/OfflineSection'
 import { LoadingState } from '../components/ui/LoadingState'
@@ -54,6 +55,16 @@ export function SettingsPage() {
           </section>
 
           <BackupSection />
+          <section className="rounded-xl border border-line bg-panel p-5 text-sm">
+            <h2 className="font-display text-lg font-medium uppercase">Editor do catálogo</h2>
+            <p className="mt-1 text-muted">
+              Corrija atividades (dicas de furtividade, verificação, condado…) com o que você confere no jogo e exporte um
+              catálogo atualizado para o repositório.
+            </p>
+            <Link to="/editor" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-cyan/60 px-4 font-medium text-cyan hover:bg-panel-hover">
+              Abrir editor
+            </Link>
+          </section>
           <OfflineSection />
 
           <section className="rounded-xl border border-line bg-panel p-5">

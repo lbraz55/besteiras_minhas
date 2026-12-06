@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { LeonidaMap, type MapMarkerItem, type MapMode, type MapView } from '../components/map/LeonidaMap'
 import { OfflineAreaPanel } from '../components/map/OfflineAreaPanel'
+import { RoutePanel } from '../components/map/RoutePanel'
 import { ActivityMapDetails, CustomMarkerDetails, NewMarkerForm } from '../components/map/MapDetailPanel'
 import { MapFiltersPanel } from '../components/map/MapFiltersPanel'
 import { MapLegend } from '../components/map/MapLegend'
@@ -14,10 +15,11 @@ import { gridCell } from '../services/map/coordinates'
 import { LEONIDA_MAP } from '../services/map/leonidaMap'
 import { DEFAULT_MAP_FILTERS, selectMapActivities, type MapFilters } from '../services/map/mapItems'
 import { addCustomMarker, setUserPosition } from '../services/map/markersService'
+import { planRoute, type RouteResult } from '../services/map/route'
 import { statusOf } from '../services/progress/progressCalc'
 import type { NormalizedPoint } from '../types/map'
 
-type Panel = 'filtros' | 'legenda' | 'offline' | null
+type Panel = 'filtros' | 'legenda' | 'offline' | 'rota' | null
 
 const toolBtn = (active: boolean) =>
   [
@@ -39,6 +41,9 @@ export function MapPage() {
   const [newPoint, setNewPoint] = useState<NormalizedPoint | null>(null)
   const [focus, setFocus] = useState<{ point: NormalizedPoint; seq: number } | null>(null)
   const [view, setView] = useState<MapView | null>(null)
+  const [routeRegion, setRouteRegion] = useState('')
+  const [routeCategory, setRouteCategory] = useState('')
+  const [route, setRoute] = useState<RouteResult | null>(null)
 
   const positioning = positioningId ? data?.allActivities.find((a) => a.id === positioningId) : undefined
 
@@ -178,6 +183,39 @@ export function MapPage() {
     panelContent = <MapLegend categories={data.categories} />
   } else if (panel === 'offline') {
     panelContent = <OfflineAreaPanel view={view} />
+  } else if (panel === 'rota') {
+    const regionId = routeRegion || data.regions[0]?.id || ''
+    const generate = () => {
+      const start = view
+        ? { x: (view.bounds.min.x + view.bounds.max.x) / 2, y: (view.bounds.min.y + view.bounds.max.y) / 2 }
+        : { x: 0.5, y: 0.5 }
+      setRoute(
+        planRoute({
+          activities: data.activities,
+          chapters: data.chapters,
+          progress: data.progress,
+          regionId,
+          unlockedOrder: data.unlockedOrder,
+          start,
+          positionOf: data.positionOf,
+          isHidden: data.isActivityHidden,
+          categoryIds: routeCategory ? [routeCategory] : [],
+        }),
+      )
+    }
+    panelContent = (
+      <RoutePanel
+        data={data}
+        regionId={regionId}
+        categoryId={routeCategory}
+        onRegionChange={(id) => { setRouteRegion(id); setRoute(null) }}
+        onCategoryChange={(id) => { setRouteCategory(id); setRoute(null) }}
+        onGenerate={generate}
+        onClear={() => setRoute(null)}
+        onFocus={(point) => setFocus({ point, seq: Date.now() })}
+        result={route}
+      />
+    )
   }
 
   return (
@@ -192,6 +230,7 @@ export function MapPage() {
         focus={focus}
         picking={Boolean(positioning || adding)}
         onViewChange={setView}
+        route={route?.stops.map((s) => s.position)}
       />
 
       {/* Barra de ferramentas sobre o mapa */}
@@ -256,6 +295,9 @@ export function MapPage() {
               </button>
             ))}
           </div>
+          <button type="button" aria-pressed={panel === 'rota'} className={toolBtn(panel === 'rota')} onClick={() => { setSelectedKey(null); setPanel(panel === 'rota' ? null : 'rota') }}>
+            Rota 100%
+          </button>
           <button type="button" aria-pressed={panel === 'offline'} className={toolBtn(panel === 'offline')} onClick={() => { setSelectedKey(null); setPanel(panel === 'offline' ? null : 'offline') }}>
             Offline
           </button>
@@ -284,6 +326,7 @@ export function MapPage() {
           {panel === 'filtros' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Filtros do mapa</h2>}
           {panel === 'legenda' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Legenda</h2>}
           {panel === 'offline' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Mapa offline</h2>}
+          {panel === 'rota' && !selectedKey && !newPoint && <h2 className="mb-3 font-display text-lg uppercase">Rota de 100%</h2>}
           {panelContent}
         </div>
       )}

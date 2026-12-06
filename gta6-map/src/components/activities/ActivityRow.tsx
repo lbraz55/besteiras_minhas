@@ -5,6 +5,7 @@ import { setActivityStatus } from '../../services/progress/activityProgressServi
 import { statusOf } from '../../services/progress/progressCalc'
 import type { Activity } from '../../types/catalog'
 import { StatusBadge, Tag, VerificationBadge } from '../ui/Badges'
+import { formatCount } from '../../utils/format'
 import { FavoriteButton } from './FavoriteButton'
 
 /** Uma linha da lista de atividades: caixa "concluída", nome, etiquetas e favorito. */
@@ -38,6 +39,12 @@ export function ActivityRow({ activity, data }: { activity: Activity; data: AppD
           ))}
           {activity.subcategoryId === 'secundaria' && <Tag>Opcional</Tag>}
           {activity.warnings.length > 0 && !hidden && <Tag tone="gold">⚠ Atenção</Tag>}
+          {activity.completion && (
+            <Tag>
+              {formatCount(data.progress.get(activity.id)?.count ?? 0, activity.completion.unit)} /{' '}
+              {formatCount(activity.completion.required, activity.completion.unit)}
+            </Tag>
+          )}
           {status !== 'pendente' && <StatusBadge value={status} />}
           <VerificationBadge value={activity.verification} />
         </div>
